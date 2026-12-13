@@ -1,0 +1,22 @@
+name: MERYO Store read-only checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/meryo-web-release-20261213]
+    paths: [scripts/audit-store-contract.mjs]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check existence and access without exporting internal SQL
+        env:
+          MERYO_DB_CONFIG: ${{ secrets.MERYO_DB_CONFIG }}
+        run: node scripts/audit-store-contract.mjs
