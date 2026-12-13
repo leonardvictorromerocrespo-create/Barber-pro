@@ -1,4 +1,6 @@
 import pg from 'pg';
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 const config=JSON.parse(process.env.MERYO_DB_CONFIG||'null');
 if(!config||config.projectRef!=='prdmcjykjpxpcomonwuy'||config.host!=='aws-1-us-east-2.pooler.supabase.com'||config.user!=='postgres.prdmcjykjpxpcomonwuy'||config.ssl?.rejectUnauthorized!==true)throw Error('Destino de auditoría no autorizado');
 const db=new pg.Client({...config,application_name:'meryo-store-readonly-check',connectionTimeoutMillis:20000});
@@ -18,6 +20,17 @@ try{
  (select position('verificada' in pg_get_functiondef(p.oid))>0 and position('activa' in pg_get_functiondef(p.oid))>0 from pg_proc p where p.oid=to_regprocedure('public.meryo_barberia_publicable(bigint)')) publication_predicate_also_checks_approval,
  to_regclass('public.meryo_products_store_page_idx') is not null product_page_index_exists,
  to_regclass('public.barberias_store_district_idx') is not null district_index_exists`);
+ await db.query('rollback');
+ const baseline=await fs.readFile('db/incremental/021_product_pickup_store.sql','utf8');
+ const body=baseline.match(/create function public\.meryo_products_readable[\s\S]*?as \$\$([\s\S]*?)\$\$;/i)?.[1];
+ if(!body)throw Error('Falta la definición de referencia');
+ const fingerprint=createHash('md5').update(body.replace(/\s+/g,' ').trim()).digest('hex');
+ await db.query('begin read only');
+ summary.readable_predicate_matches_original_021=(await db.query("select md5(btrim(regexp_replace(prosrc,$1,' ','g')))=$2 matches from pg_proc where oid=to_regprocedure('public.meryo_products_readable(bigint,boolean,timestamp with time zone)')",['\\s+',fingerprint])).rows[0]?.matches===true;
+ summary.required_columns_match=(await db.query(`select count(*)=17 matches from information_schema.columns c join (values
+ ('meryo_products','id','int8'),('meryo_products','barberia_id','int8'),('meryo_products','nombre','text'),('meryo_products','descripcion','text'),('meryo_products','precio','numeric'),('meryo_products','stock_disponible','int4'),('meryo_products','foto_path','text'),('meryo_products','publicado','bool'),('meryo_products','archivado_en','timestamptz'),('meryo_products','created_at','timestamptz'),
+ ('barberias','id','int8'),('barberias','nombre','text'),('barberias','distrito','text'),('barberias','direccion','text'),('barberias','tipos_negocio','_text'),('barberias','verificada','bool'),('barberias','estado','text')) e(t,n,k)
+ on c.table_schema='public' and c.table_name=e.t and c.column_name=e.n and c.udt_name=e.k`)).rows[0].matches;
  await db.query('rollback');
  // Only the booleans/counts requested by the owner leave this process.
  // No SQL definitions, ACL contents, policies, migration text or business data are exported.
