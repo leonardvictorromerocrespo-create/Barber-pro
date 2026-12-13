@@ -1,16 +1,10 @@
 name: MERYO Store read-only checks
 on:
   workflow_dispatch:
-    inputs:
-      apply_sql_sha256:
-        description: 'Manual owner-authorized migration; leave empty for read-only checks'
-        required: false
-        default: ''
 permissions:
   contents: read
 jobs:
   checks:
-    if: inputs.apply_sql_sha256 == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
@@ -23,22 +17,3 @@ jobs:
         env:
           MERYO_DB_CONFIG: ${{ secrets.MERYO_DB_CONFIG }}
         run: node scripts/audit-store-contract.mjs
-  apply-reviewed-migration:
-    if: inputs.apply_sql_sha256 == '5dc1a089126124b4a4b25c2de2b9444dbf9ad13d3c12399b3e4dc9c89d1a7ca7'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        with:
-          node-version: '24'
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Apply only reviewed 037 after verified Drive recovery
-        env:
-          MERYO_DB_CONFIG: ${{ secrets.MERYO_DB_CONFIG }}
-          GH_TOKEN: ${{ github.token }}
-          APPROVED_SQL_SHA256: ${{ inputs.apply_sql_sha256 }}
-        run: node scripts/apply-store-037.mjs

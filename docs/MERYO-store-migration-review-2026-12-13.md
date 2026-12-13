@@ -1,4 +1,4 @@
-# MERYO Store: SQL listo para revisión, no aplicado en producción
+# MERYO Store: migración 037 autorizada y aplicada
 
 ## Causa exacta
 
@@ -65,6 +65,8 @@ SQL completo: [rollback de 037](../db/rollback/037_store_district_catalog.sql).
 4. Conserva categoria, su validación, los índices y el predicado público estricto para no perder valores ni reabrir exposición de negocios no aprobados. El guardado anterior sigue funcionando.
 5. Una futura reaplicación detectará ese estado parcial y exigirá un script de reanudación revisado. No se propone borrar una columna con datos para simular una reversión exacta.
 
-## Decisión pendiente
+## Ejecución autorizada y respaldo
 
-**No se aplicó este SQL a Supabase ni se integró main.** El propietario pidió ver primero SQL, impacto y recuperación. La lectura pública y la vista previa seguirán sin poder cargar productos hasta que se apruebe y aplique el contrato faltante. No hace falta contratar staging: las pruebas con escritura se completaron en el PostgreSQL aislado.
+El propietario autorizó aplicar 037 tras comprobar el respaldo existente. La ejecución 49179864544 del sistema habitual descargó la copia cifrada desde Google Drive, comprobó su hash y restauró independientemente 82 tablas y 13 objetos Storage (2026-12-13 23:40 UTC). Incluye PostgreSQL, Auth y Storage; no garantiza recuperación continua.
+
+La ejecución manual 49180556034 aplicó exactamente el SHA-256 revisado. Antes del commit comprobó que productos, establecimientos y la función de guardado permanecieran idénticos. Confirmó RLS activo, una sola firma, permisos de ejecución de anon/authenticated y ausencia de escritura directa. La API pública devolvió cinco productos reales. El mecanismo temporal de escritura se retiró después de aplicarlo; el workflow conserva únicamente comprobaciones manuales de lectura.

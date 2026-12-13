@@ -1,6 +1,6 @@
 # MERYO Web: revisión del candidato de publicación
 
-Este candidato reúne los cambios visuales aprobados de meryo-web-redesign sobre main, sin incorporar archivos, dependencias ni paneles de Android/capacitor-app. Conserva los endpoints existentes de reservas, autenticación, pagos y notificaciones. Ahora incluye una propuesta de migración 037 de Store, validada localmente y pendiente de aprobación; no incluye cambios del backend de IA.
+Este candidato reúne los cambios visuales aprobados de meryo-web-redesign sobre main, sin incorporar archivos, dependencias ni paneles de Android/capacitor-app. Conserva los endpoints existentes de reservas, autenticación, pagos y notificaciones. Ahora incluye una propuesta de migración 037 de Store, validada localmente, autorizada y aplicada; no incluye cambios del backend de IA.
 
 ## Correcciones y validación
 
@@ -12,16 +12,13 @@ Este candidato reúne los cambios visuales aprobados de meryo-web-redesign sobre
 - 40 pruebas de API, operaciones, marketplace, TurnFinder y protección de Preview pasan.
 - Samsung A16/Chrome real, mediante USB: navegación de ambos catálogos, selección de servicio/profesional, fecha/hora y revisión. Continuar visible y habilitado. Capturas físicas conservadas en el checkout de trabajo. Se usaron exclusivamente datos locales para estas selecciones; no se enviaron solicitudes finales.
 
-## Bloqueo de publicación demostrado
+## Bloqueo Store resuelto
 
-Con autorización del propietario se consultó la configuración pública real, sin escrituras: meryo_catalogo_categoria devuelve 1 barbería y 0 peluquerías, sin registros simulados detectados. meryo_store_products responde HTTP 404/PGRST202: la función no existe en la caché del esquema público de producción.
-
-**No integrar ni desplegar en producción mientras Store no esté validado.** El frontend no puede resolver la ausencia de esa función de servidor. No se aplicó SQL ni se creó otro proyecto Supabase. Ya se contrastaron columnas, existencia y permisos mediante una auditoría de solo lectura, y pasaron 15 pruebas con PostgreSQL/PostgREST locales, incluida recuperación. Falta la revisión y aprobación del SQL por el propietario antes de intervenir la base. Detalles: [revisión de la migración Store](MERYO-store-migration-review-2026-12-13.md). No debe usarse producción para pruebas con escritura.
-
+La migración 037 exacta fue autorizada y aplicada tras descargar y restaurar la copia independiente de Google Drive: ejecución de respaldo 49179864544, aplicación manual 49180556034. La consulta pública devuelve cinco productos reales. Ambos catálogos responden sin datos simulados: una barbería y ninguna peluquería publicada actualmente. No se crearon establecimientos para rellenar el catálogo vacío. Productos, establecimientos y función de guardado conservaron sus valores; RLS y ausencia de escrituras directas se verificaron antes del commit.
 La prueba de catálogo general también conserva una discrepancia previa de main: tests/catalog.test.mjs exige Ate, mientras DISTRITOS contiene Ate Vitarte. No se cambió la lista de distritos dentro de esta entrega.
 
 ## Recuperación
 
 Producción anterior: dpl_2EWRPfof7CaoK4ZJh7Byiv255dhz, READY, URL inmutable https://barber-hdecaxz31-leonardvictorromerocrespo-creates-projects.vercel.app. Alias existente: https://barber-pro-phi-taupe.vercel.app.
 
-No se reemplazó el alias. Si una publicación posterior exigiera recuperación, Vercel permite devolverlo a ese despliegue. Un rollback del frontend no revierte una base de datos; este candidato no contiene migraciones.
+No se reemplazó el alias. Si una publicación posterior exigiera recuperación, Vercel permite devolverlo a ese despliegue. Un rollback del frontend no revierte la base de datos; usar el procedimiento específico db/rollback/037_store_district_catalog.sql después de recuperar el frontend si fuera necesario.
