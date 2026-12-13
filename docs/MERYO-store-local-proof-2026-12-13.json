@@ -1,0 +1,28 @@
+{
+  "passed": 15,
+  "checks": [
+    "original predicate does not check approval; revised query must",
+    "migration transaction can be rolled back without changing existing rows",
+    "PostgREST reproduces 404/PGRST202 before migration",
+    "commit reloads actual PostgREST cache and the same seven named parameters return 200",
+    "anonymous and authenticated catalogue excludes drafts, archived, zero stock, bad media, unapproved and demo sellers",
+    "district boundary remains exact; case and edge whitespace normalize without mixing Ate and Ate Vitarte",
+    "seller filter never bypasses district and approval filters",
+    "existing rows default to otros and category/search filters are server-side",
+    "stable pagination and all approved sort options preserve totals",
+    "invalid filters fail instead of expanding a query",
+    "roles cannot insert, update or delete products directly",
+    "direct RLS reads also hide unapproved shops; owners retain private access",
+    "function privileges, volatility and empty search_path are restricted; original save function remains byte-identical",
+    "repeated application fails atomically instead of duplicating schema objects",
+    "soft recovery removes only the new endpoint and preserves all product values"
+  ],
+  "sqlSha256": "5dc1a089126124b4a4b25c2de2b9444dbf9ad13d3c12399b3e4dc9c89d1a7ca7",
+  "reference": "Existing definition-only schema + original 021 product objects + original 022 business types",
+  "remoteDataImported": false,
+  "localOnly": true,
+  "database": "meryo_store_review_1797198176206",
+  "postgresPort": 55448,
+  "realPostgrestPort": 55449,
+  "scope": "Synthetic rows and SQL roles/session claims. No remote Auth, commercial reservations, payments or notifications exercised."
+}

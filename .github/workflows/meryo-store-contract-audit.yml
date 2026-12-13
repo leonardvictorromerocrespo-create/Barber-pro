@@ -1,9 +1,6 @@
 name: MERYO Store read-only checks
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/meryo-web-release-20261213]
-    paths: [scripts/audit-store-contract.mjs]
 permissions:
   contents: read
 jobs:
