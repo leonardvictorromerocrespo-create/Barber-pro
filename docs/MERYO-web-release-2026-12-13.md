@@ -1,6 +1,6 @@
 # MERYO Web: revisión del candidato de publicación
 
-Este candidato reúne los cambios visuales aprobados de meryo-web-redesign sobre main, sin incorporar archivos, dependencias ni paneles de Android/capacitor-app. Conserva los endpoints existentes de reservas, autenticación, pagos y notificaciones. No incluye migraciones ni cambios del backend de IA.
+Este candidato reúne los cambios visuales aprobados de meryo-web-redesign sobre main, sin incorporar archivos, dependencias ni paneles de Android/capacitor-app. Conserva los endpoints existentes de reservas, autenticación, pagos y notificaciones. Ahora incluye una propuesta de migración 037 de Store, validada localmente y pendiente de aprobación; no incluye cambios del backend de IA.
 
 ## Correcciones y validación
 
@@ -16,7 +16,7 @@ Este candidato reúne los cambios visuales aprobados de meryo-web-redesign sobre
 
 Con autorización del propietario se consultó la configuración pública real, sin escrituras: meryo_catalogo_categoria devuelve 1 barbería y 0 peluquerías, sin registros simulados detectados. meryo_store_products responde HTTP 404/PGRST202: la función no existe en la caché del esquema público de producción.
 
-**No integrar ni desplegar en producción mientras Store no esté validado.** El frontend no puede resolver la ausencia de esa función de servidor. No se aplicó SQL ni se creó otro proyecto Supabase. Antes de cualquier cambio de base hacen falta contrastar el esquema real y comprobar función, permisos y aislamiento de productos por distrito en el entorno local aislado o staging. No debe usarse producción para pruebas con escritura.
+**No integrar ni desplegar en producción mientras Store no esté validado.** El frontend no puede resolver la ausencia de esa función de servidor. No se aplicó SQL ni se creó otro proyecto Supabase. Ya se contrastaron columnas, existencia y permisos mediante una auditoría de solo lectura, y pasaron 15 pruebas con PostgreSQL/PostgREST locales, incluida recuperación. Falta la revisión y aprobación del SQL por el propietario antes de intervenir la base. Detalles: [revisión de la migración Store](MERYO-store-migration-review-2026-12-13.md). No debe usarse producción para pruebas con escritura.
 
 La prueba de catálogo general también conserva una discrepancia previa de main: tests/catalog.test.mjs exige Ate, mientras DISTRITOS contiene Ate Vitarte. No se cambió la lista de distritos dentro de esta entrega.
 
