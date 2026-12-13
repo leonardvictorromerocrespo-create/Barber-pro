@@ -702,14 +702,14 @@ body {
 .meryo-booking-dialog[data-meryo-theme="barberia"][data-meryo-mode="dark"] { --booking-selected-bg: #d4af37; --booking-selected-fg: #15120a; }
 .meryo-booking-dialog[data-meryo-theme="barberia"][data-meryo-mode="light"] { --booking-selected-bg: #a77d49; --booking-selected-fg: #21190f; }
 .meryo-booking-dialog[data-meryo-theme="beauty"] { --booking-selected-bg: var(--beauty-booking-accent); --booking-selected-fg: var(--beauty-booking-selected-text); }
-.meryo-booking-dialog .meryo-booking-option.is-selected,
-.meryo-booking-dialog .meryo-booking-day.is-selected {
+.meryo-booking-dialog:not(.meryo-web-booking) .meryo-booking-option.is-selected,
+.meryo-booking-dialog:not(.meryo-web-booking) .meryo-booking-day.is-selected {
   background: var(--booking-selected-bg,var(--meryo-gold)) !important;
   color: var(--booking-selected-fg,var(--meryo-carbon)) !important;
   font-weight: 600;
 }
-.meryo-booking-dialog .meryo-booking-option.is-selected :where(strong,small,span,.meryo-booking-price),
-.meryo-booking-dialog .meryo-booking-day.is-selected :where(strong,small,span) { color: inherit !important; }
+.meryo-booking-dialog:not(.meryo-web-booking) .meryo-booking-option.is-selected :where(strong,small,span,.meryo-booking-price),
+.meryo-booking-dialog:not(.meryo-web-booking) .meryo-booking-day.is-selected :where(strong,small,span) { color: inherit !important; }
 .meryo-booking-dialog .meryo-booking-title { font-weight: 600; }
 .meryo-booking-dialog .meryo-booking-eyebrow,
 .meryo-booking-dialog .meryo-booking-steps li,
@@ -2052,29 +2052,29 @@ body {
 
 /* Booking progress: only the active step is solid; completed steps stay marked
    without competing with the current action; upcoming steps remain neutral. */
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-steps li.is-current {
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-steps li.is-current {
   color: var(--meryo-text) !important;
   font-weight: 650;
 }
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-steps li.is-current .meryo-booking-step-number {
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-steps li.is-current .meryo-booking-step-number {
   background: #A77D49 !important;
   color: #FFFFFF !important;
   border: 1px solid #A77D49 !important;
   box-shadow: 0 2px 8px rgb(167 125 73 / 24%);
 }
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-steps li.is-complete {
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-steps li.is-complete {
   color: #A77D49 !important;
 }
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-steps li.is-complete .meryo-booking-step-number {
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-steps li.is-complete .meryo-booking-step-number {
   background: rgb(167 125 73 / 14%) !important;
   color: #A77D49 !important;
   border: 1px solid rgb(167 125 73 / 42%) !important;
   box-shadow: none !important;
 }
 
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-option.is-selected,
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-day.is-selected,
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-time-slot.is-selected {
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-option.is-selected,
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-day.is-selected,
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-time-slot.is-selected {
   background: #A77D49 !important;
   color: #FFFFFF !important;
   border-color: #A77D49 !important;
@@ -2082,15 +2082,15 @@ body {
   box-shadow: 0 3px 10px rgb(167 125 73 / 28%);
 }
 
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-option.is-selected :where(strong,small,span,.meryo-booking-price),
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-day.is-selected :where(strong,small,span),
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-time-slot.is-selected :where(span) {
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-option.is-selected :where(strong,small,span,.meryo-booking-price),
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-day.is-selected :where(strong,small,span),
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-time-slot.is-selected :where(span) {
   color: #FFFFFF !important;
   text-shadow: 0 0 7px rgb(255 255 255 / 42%);
 }
 
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-primary,
-.meryo-booking-dialog[data-meryo-theme="barberia"] .meryo-booking-submit {
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-primary,
+.meryo-booking-dialog[data-meryo-theme="barberia"]:not(.meryo-web-booking) .meryo-booking-submit {
   background: #A77D49 !important;
   color: #FFFFFF !important;
   border-color: #A77D49 !important;
@@ -2129,3 +2129,299 @@ body {
   border-color: #259c32 !important;
   background: #35c943 !important;
 }
+[data-meryo-theme] .meryo-booking-dialog.meryo-web-booking{--meryo-gold:#29345d;--meryo-gold-light:#29345d;--booking-selected-bg:#29345d;--booking-selected-fg:#fff}
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-option.is-selected,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-day.is-selected{background:#fff;color:#17213a}
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-primary,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-submit{background:#111;color:#fff;border-color:#111}
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-secondary,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-close{background:transparent!important;color:#29345d!important;border-color:transparent!important}
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-eyebrow,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-message,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-choice-group>h4,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-date-heading>h4,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-agenda-heading>h4,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-review-fields>h4,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-review-summary>h4,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-price,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-check{color:#29345d!important}
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-step-number{background:#eef2ff;color:#29345d}
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li.is-current .meryo-booking-step-number,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li.is-complete .meryo-booking-step-number{background:#29345d;color:#fff}
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-option.is-selected :where(strong,small,span,.meryo-booking-price),
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-day.is-selected :where(strong,small,span){color:inherit}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-tabs button[aria-selected="true"]{color:#29345d!important;border-color:#29345d!important}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-book-button{background:#29345d!important;color:#fff!important;border-color:#29345d!important}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-secondary-action{background:transparent;color:#29345d;border-color:#d7deed}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-service-price,
+.meryo-profile-modal.meryo-web-profile .meryo-profile-member-rating{color:#29345d!important}
+.meryo-web-profile-backdrop{background:#fff!important;padding:0!important;align-items:stretch!important}
+.meryo-profile-modal.meryo-web-profile{width:100%;height:100dvh;max-height:100dvh;border-radius:0;box-shadow:none;background:#fff;color:#17213a}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-cover{max-height:46vh;min-height:22rem;object-fit:cover}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-cover-controls{padding:1rem 1.5rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-body{background:#fff}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-tabs{display:none}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-cover{width:100%;height:clamp(24rem,54vh,48rem);max-height:none;min-height:0;object-fit:cover}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-heading h2{margin:0;color:#0b0d12;font-size:clamp(2.1rem,3.2vw,3.35rem);font-weight:600;line-height:1.02;letter-spacing:-.035em;text-transform:uppercase;max-width:100%}
+.meryo-web-profile-gallery{display:grid;grid-template-columns:minmax(0,2fr) minmax(18rem,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:.75rem;width:100%;height:clamp(22rem,54vh,42rem);padding:0 2.5rem}
+.meryo-web-profile-topbar{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:1rem 2.5rem;border-bottom:1px solid #eef0f4;background:#fff}.meryo-web-profile-brand{display:inline-flex;align-items:center;color:#111}.meryo-web-profile-brand svg{width:7rem;height:auto}.meryo-web-profile-search{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;width:min(48rem,55vw);min-height:48px;padding:.35rem .55rem .35rem 1.2rem;border:1px solid #e1e4ea;border-radius:9999px;box-shadow:0 4px 14px rgb(15 23 42 / 8%);color:#374151;font-size:.9rem}.meryo-web-profile-search span+span{border-left:1px solid #e5e7eb;padding-left:1.5rem}.meryo-web-profile-search b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#111;color:#fff;font-size:1.3rem}.meryo-web-profile-menu{min-height:48px;padding:.6rem 1.25rem;border:1px solid #dfe3ea;border-radius:9999px;background:#fff;color:#111827;font-weight:600}.meryo-web-profile-breadcrumb{margin:2rem 2.5rem 1rem;color:#667085;font-size:.92rem}.meryo-web-profile-breadcrumb span{padding-inline:.5rem;color:#9aa3b2}.meryo-profile-modal.meryo-web-profile .meryo-profile-heading{margin-inline:2.5rem;padding-top:.5rem}.meryo-web-profile-actions{display:flex;gap:.75rem;margin-left:auto;align-self:center}.meryo-web-profile-actions button{display:grid;place-items:center;width:52px;height:52px;border:1px solid #d7dbe3;border-radius:50%;background:#fff;color:#111;font-size:1.45rem}.meryo-web-profile-gallery{margin-top:1.25rem}.meryo-web-profile-gallery-main{grid-row:1 / span 2;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:16px!important}.meryo-web-profile-gallery-side{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:16px!important}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-book-button{min-height:4rem!important;font-size:1.05rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-service-row{min-height:140px;padding:1.25rem 1.5rem;background:#fff;border:1px solid #dfe3ea;border-radius:16px;box-shadow:none;grid-template-columns:minmax(0,1fr) auto auto;gap:1rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-service-row h4{font-size:1.15rem;font-weight:550;color:#111827}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-service-row p{font-size:.95rem;color:#6b7280}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-service-price{font-size:1.05rem;color:#111827;font-weight:600}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-row-action{grid-column:auto;justify-self:end;padding:.55rem 1.2rem;border:1px solid #29345d;border-radius:9999px;background:#29345d;color:#fff;min-height:44px}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar{min-width:22rem;padding:1.5rem;border-radius:18px;background:#f8fafc;border:1px solid #e5e7eb;box-shadow:0 10px 28px rgb(15 23 42 / 10%);gap:.85rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-layout{grid-template-columns:minmax(0,1fr) minmax(19rem,23rem);gap:2rem;padding-inline:2rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar{min-width:0;width:100%;max-width:23rem;margin-right:1.5rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar-title{font-size:1.35rem;font-weight:700;color:#111827}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar p{margin:0;color:#64748b;line-height:1.45}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar-rating{color:#29345d!important;font-weight:700}.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar-rating span{color:#64748b;font-weight:400;margin-left:.35rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar-rating{color:#111827!important;letter-spacing:0}.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar-rating .meryo-rating-star{color:#f2b400!important;font-size:1.25em}.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar-rating strong{color:#111827;font-weight:600}.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar-rating span:last-child{color:#64748b;letter-spacing:0}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-book-button{background:#111!important;color:#fff!important;border-color:#111!important}
+.meryo-profile-modal.meryo-web-profile :is(.meryo-profile-book-button,.meryo-profile-row-action,.meryo-profile-secondary-action,.meryo-profile-store-action){border-radius:9999px!important;min-height:52px;font-weight:600;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-book-button:hover:not(:disabled){transform:translateY(-1px);background:#29345d!important;border-color:#29345d!important}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-row-action:hover:not(:disabled),.meryo-profile-modal.meryo-web-profile .meryo-profile-secondary-action:hover:not(:disabled){transform:translateY(-1px)}
+.meryo-booking-dialog.meryo-web-booking :is(.meryo-booking-primary,.meryo-booking-submit,.meryo-booking-secondary,.meryo-booking-close){border-radius:9999px!important;min-height:52px;font-weight:600;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
+.meryo-booking-dialog.meryo-web-booking :is(.meryo-booking-primary,.meryo-booking-submit){background:#111;color:#fff;border-color:#111}
+.meryo-booking-dialog.meryo-web-booking :is(.meryo-booking-primary,.meryo-booking-submit):hover:not(:disabled){transform:translateY(-1px);background:#29345d;border-color:#29345d}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-heading h2{font-size:clamp(2rem,2.8vw,2.9rem);font-weight:700;color:#0b0d12;letter-spacing:-.025em}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-service-row h4{font-weight:500}.meryo-profile-modal.meryo-web-profile .meryo-profile-service-row p{font-weight:400}.meryo-profile-modal.meryo-web-profile .meryo-profile-service-price{font-weight:500}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-section .meryo-profile-team-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-top:1.5rem}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-section .meryo-profile-team-card{display:flex;flex-direction:column;align-items:center;gap:.65rem;padding:0;background:transparent;box-shadow:none;text-align:center}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-section .meryo-profile-member-photo{width:7rem;height:7rem;border-radius:50%;object-fit:cover;background:#eef2ff}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-section .meryo-profile-team-identity h4{font-size:1rem;font-weight:500;color:#111827}.meryo-profile-modal.meryo-web-profile .meryo-web-profile-section .meryo-profile-member-role{font-size:.85rem;color:#64748b}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-avatar{display:none}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-meta{font-size:1.05rem;color:#4b5563}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-description{font-size:1.05rem;line-height:1.55;color:#374151}
+.meryo-web-profile-sections{display:grid;gap:3.5rem;margin-top:3.5rem;padding-bottom:4rem}
+.meryo-web-profile-section{padding-top:2rem;border-top:1px solid #e5e7eb}
+.meryo-web-profile-section h3{margin:0 0 1.25rem;color:#111827;font-size:1.6rem;font-weight:700}
+.meryo-web-profile-section>p{max-width:70rem;color:#4b5563;font-size:1.05rem;line-height:1.65}
+.meryo-web-profile-rating{display:flex;align-items:baseline;gap:.55rem;margin-bottom:1.2rem}.meryo-web-profile-rating strong{font-size:2.7rem;line-height:1;color:#111827}.meryo-web-profile-rating span{color:#29345d;font-size:1.8rem}.meryo-web-profile-rating small{color:#6b7280;font-size:.95rem}
+.meryo-web-profile-reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.meryo-web-profile-reviews article{padding:1.1rem 1.2rem;border-radius:14px;background:#f7f8fb}.meryo-web-profile-reviews article strong{display:block;color:#111827}.meryo-web-profile-reviews article span{display:block;margin-top:.3rem;color:#29345d;letter-spacing:.08em}.meryo-web-profile-reviews article p{margin:.6rem 0 0;color:#4b5563;line-height:1.45}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-rating span,
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-reviews article span {
+  color: #f2b400 !important;
+}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-member-rating { color: #111827 !important; }
+.meryo-profile-modal.meryo-web-profile .meryo-profile-member-rating .meryo-rating-star { color: #f2b400 !important; }
+.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar-rating .meryo-rating-star { color: #f2b400 !important; }
+.meryo-web-profile-section .meryo-profile-location{margin-top:1.5rem;max-width:70rem}
+@media(max-width:720px){.meryo-web-profile-topbar{padding:.75rem 1rem;gap:.5rem}.meryo-web-profile-brand svg{width:5.5rem}.meryo-web-profile-search{display:none}.meryo-web-profile-menu{min-height:42px;padding-inline:.9rem}.meryo-web-profile-breadcrumb{margin:1rem}.meryo-profile-modal.meryo-web-profile .meryo-profile-heading{margin-inline:1rem}.meryo-web-profile-reviews{grid-template-columns:1fr}.meryo-web-profile-gallery{grid-template-columns:1fr 1fr;grid-template-rows:16rem 8rem;height:24rem;padding:0 1rem;gap:.5rem}.meryo-web-profile-gallery-main{grid-row:1}.meryo-profile-modal.meryo-web-profile .meryo-profile-cover{height:17rem}.meryo-web-profile-sections{gap:2.25rem;margin-top:2.2rem}.meryo-profile-modal.meryo-web-profile .meryo-profile-layout{grid-template-columns:1fr;padding-inline:1rem;gap:1rem}.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar{max-width:none;margin-right:0}.meryo-profile-modal.meryo-web-profile .meryo-web-profile-section .meryo-profile-team-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}.meryo-profile-modal.meryo-web-profile .meryo-web-profile-section .meryo-profile-member-photo{width:5.5rem;height:5.5rem}}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-topbar .meryo-web-profile-brand{margin-left:4rem}
+
+/* Perfil web: acciones discretas y servicios alineados al sistema MERYO. */
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-actions{gap:.6rem;margin-left:auto;padding-left:1.5rem}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-actions button{width:44px;height:44px;font-size:0;color:#27345f;border-color:#d7deed}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-actions svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-service-row{min-height:116px;padding:1rem 1.35rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-row-action{background:#29345d;color:#fff;border-color:#29345d}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-row-action:hover:not(:disabled){background:#1f294d;color:#fff}
+.meryo-profile-modal.meryo-web-profile .meryo-web-services-heading{margin:0 0 1.25rem;color:#111827;font-size:1.6rem;font-weight:700;letter-spacing:0;line-height:1.2}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-topbar .meryo-web-profile-brand{margin-left:4rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-body{padding-top:1.25rem}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-sidebar p.meryo-profile-sidebar-title{color:#29345d;font-size:1.5rem;font-weight:650;text-transform:uppercase;letter-spacing:-.02em}
+.meryo-profile-modal.meryo-web-profile .meryo-profile-book-button{min-height:3.25rem!important;font-size:1rem}
+
+/* Perfil web: cabecera estable, centrada y sin deformar el logotipo. */
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-topbar {
+  position: relative;
+  height: 80px;
+  padding: 0 2.5rem;
+}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-brand svg {
+  width: 160px;
+  height: auto;
+  display: block;
+}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-brand {
+  flex: 0 0 160px;
+  width: 160px;
+  min-width: 160px;
+  min-height: 40px;
+  overflow: hidden;
+}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-brand img {
+  display: block;
+  flex: 0 0 160px;
+  width: 160px;
+  height: auto;
+  max-width: 160px;
+  max-height: 40px;
+  object-fit: contain;
+}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-search {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(48rem, 52vw);
+}
+.meryo-profile-modal.meryo-web-profile .meryo-web-profile-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  white-space: nowrap;
+  margin-left: auto;
+}
+.meryo-web-home__shop { cursor: pointer; }
+.meryo-web-home__shop:focus-visible { outline: 3px solid #86a9e8; outline-offset: 4px; }
+.meryo-web-home__shop-like {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 720px) {
+  .meryo-profile-modal.meryo-web-profile .meryo-web-profile-topbar { height: 68px; padding: 0 1rem; }
+  .meryo-profile-modal.meryo-web-profile .meryo-web-profile-brand,
+  .meryo-profile-modal.meryo-web-profile .meryo-web-profile-brand img { flex-basis: 132px; width: 132px; min-width: 132px; }
+  .meryo-profile-modal.meryo-web-profile .meryo-web-profile-brand img { max-width: 132px; }
+  .meryo-profile-modal.meryo-web-profile .meryo-web-profile-search { position: static; transform: none; }
+}
+/* Reserva web en escritorio: el diálogo usa el lienzo disponible, no una ventana estrecha. */
+.meryo-booking-backdrop:has(> .meryo-booking-dialog.meryo-web-booking) {
+  padding: clamp(1rem, 2.5vw, 2.75rem);
+  align-items: stretch;
+}
+.meryo-booking-dialog.meryo-web-booking {
+  width: min(100%, 88rem);
+  height: min(94dvh, 66rem);
+  max-height: 94dvh;
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 55px rgb(20 29 58 / 18%);
+}
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+@media (max-width: 700px) {
+  .meryo-booking-backdrop:has(> .meryo-booking-dialog.meryo-web-booking) { padding: 0; }
+  .meryo-booking-dialog.meryo-web-booking {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+/* Flujo web MERYO: página de reserva a dos columnas, con resumen persistente. */
+@media (min-width: 760px) {
+  .meryo-booking-dialog.meryo-web-booking {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    width: min(100%, 92rem);
+    height: min(94dvh, 68rem);
+    max-height: 94dvh;
+    background: #f8fafc;
+  }
+  .meryo-booking-dialog.meryo-web-booking > .meryo-booking-dialog-header,
+  .meryo-booking-dialog.meryo-web-booking > .meryo-booking-steps,
+  .meryo-booking-dialog.meryo-web-booking > .meryo-booking-footer { grid-column: 1 / -1; }
+  .meryo-booking-dialog.meryo-web-booking > .meryo-booking-scroll { grid-column: 1; grid-row: 3; padding: 1rem 1.75rem 1.5rem; }
+  .meryo-booking-dialog.meryo-web-booking > .meryo-web-booking-summary { grid-column: 2; grid-row: 3; }
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-choice-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-choice-group,
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-agenda,
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-review-fields,
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-review-summary { border: 1px solid #e1e6ef; border-radius: 16px; background: #fff; box-shadow: none; padding: 1.25rem; }
+}
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-dialog-header { position: relative; align-items: center; padding: 1rem 1.5rem .75rem; background: #fff; }
+.meryo-booking-dialog.meryo-web-booking .web-booking-back { display: inline-grid; width: 2.75rem; height: 2.75rem; flex: 0 0 auto; place-items: center; border: 1px solid #d9e0ea; border-radius: 50%; background: #fff; color: #17213a; font-size: 1.35rem; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-close { width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; border: 1px solid #d9e0ea; border-radius: 50%; background: #fff; color: #17213a; font-size: 0; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-close::before { content: '×'; font-size: 1.5rem; line-height: 1; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-steps { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; padding: .9rem 1.75rem 1rem; background: #fff; border-bottom: 1px solid #e7ebf2; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li { justify-content: flex-start; gap: .55rem; color: #8490a4; font-size: .82rem; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-step-number { background: #eef2f7; color: #6b778c; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li.is-current,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li.is-complete { color: #17213a; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li.is-current .meryo-booking-step-number { background: #29345d; color: #fff; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li.is-complete .meryo-booking-step-number { background: #dbe4ff; color: #29345d; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-step-heading h3 { color: #111827; font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 600; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-choice-group > h4,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-agenda-heading > h4,
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-date-heading > h4 { color: #17213a; font-size: 1rem; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-option { border: 1px solid #dfe5ee; border-radius: 14px; background: #fff; box-shadow: none; color: #17213a; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-option:hover:not(:disabled) { border-color: #9eadd2; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-option.is-selected { border: 2px solid #4b63a7; background: #fff; color: #17213a; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-option.is-selected :where(strong,small,span,.meryo-booking-price) { color: inherit; }
+/* El estilo web no hereda superficies cálidas del tema de barbería. */
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-option.is-selected { background: #fff !important; color: #17213a !important; border-color: #4b63a7 !important; box-shadow: none; text-shadow: none; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-price { color: #111827; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-check { color: #4b63a7; }
+.meryo-booking-dialog.meryo-web-booking .meryo-web-booking-plus { display: grid; width: 2rem; height: 2rem; flex: 0 0 auto; place-items: center; border: 1px solid #cbd5e1; border-radius: 50%; color: #29345d; font-size: 1.25rem; line-height: 1; }
+.meryo-booking-dialog.meryo-web-booking .meryo-web-booking-service-description { color: #667085; font-size: .82rem; line-height: 1.35; }
+.meryo-web-booking-summary { display: flex; min-width: 0; flex-direction: column; gap: 1.25rem; margin: 1rem 1.5rem 1.5rem 0; border: 1px solid #e1e6ef; border-radius: 18px; background: #fff; padding: 1.25rem; box-shadow: 0 8px 24px rgb(25 38 70 / 8%); }
+.meryo-web-booking-summary-shop { display: flex; align-items: flex-start; gap: .85rem; padding-bottom: 1.1rem; border-bottom: 1px solid #e7ebf2; }
+.meryo-web-booking-summary-shop img { width: 4.25rem; height: 4.25rem; flex: 0 0 auto; border-radius: 12px; object-fit: cover; background: #eef2f7; }
+.meryo-web-booking-summary-shop div { display: grid; min-width: 0; gap: .35rem; }
+.meryo-web-booking-summary-shop strong { overflow-wrap: anywhere; color: #111827; font-size: 1.15rem; }
+.meryo-web-booking-summary-shop span { display: flex; align-items: center; gap: .4rem; color: #111827; font-size: .88rem; }
+.meryo-web-booking-stars { color: #f2b400; letter-spacing: .08em; font-size: .8rem; }
+.meryo-web-booking-summary-shop em { color: #111827; font-style: normal; font-weight: 600; }
+.meryo-web-booking-summary-shop small { color: #667085; line-height: 1.35; }
+.meryo-web-booking-summary dl { display: grid; gap: .8rem; margin: 0; }
+.meryo-web-booking-summary dl > div { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; }
+.meryo-web-booking-summary dt { color: #7a8597; }
+.meryo-web-booking-summary dd { max-width: 65%; margin: 0; overflow-wrap: anywhere; color: #17213a; font-weight: 600; text-align: right; }
+.meryo-web-booking-summary-total { margin-top: .3rem; border-top: 1px solid #e1e6ef; padding-top: 1rem; font-size: 1.05rem !important; }
+.meryo-web-booking-summary-total dt,.meryo-web-booking-summary-total dd { color: #111827; font-weight: 700; }
+.meryo-web-booking-summary-action { width: 100%; min-height: 3.25rem; margin-top: auto; border-radius: 9999px; background: #111; color: #fff; }
+.meryo-web-booking-summary-action:hover:not(:disabled) { background: #29345d; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-footer { background: #fff; border-top: 1px solid #e1e6ef; padding: .75rem 1.5rem; }
+.meryo-booking-dialog.meryo-web-booking .meryo-booking-footer .meryo-booking-primary { display: none; }
+@media (max-width: 759px) {
+  .meryo-booking-dialog.meryo-web-booking { display:flex; flex-direction:column; overflow:hidden; }
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-scroll { order:2; min-height:0; flex:1 1 auto; overflow-y:auto; padding:.75rem 1rem 1rem; }
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-choice-layout { grid-template-columns:1fr; gap:1rem; }
+  .meryo-booking-dialog.meryo-web-booking {height:100dvh;max-height:100dvh;width:100%;border-radius:0;}
+  .meryo-booking-backdrop:has(> .meryo-web-booking) {padding:0;}
+  .meryo-web-booking-summary { order:3; flex:0 0 auto; min-height:0; max-height:none; margin:0; overflow:visible; display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .75rem;border-right:0; border-bottom:0; border-left:0; border-radius:0; padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); box-shadow:none; }
+  .meryo-web-booking-summary.is-expanded { max-height:48vh; overflow-y:auto; }
+  .meryo-web-booking-summary-toggle { display:block; align-self:flex-start; border:0; background:transparent; color:#29345d; font-size:.78rem; font-weight:700; padding:0; }
+  .meryo-web-booking-summary-shop { display:none; align-items:center; gap:.6rem; padding:0; border:0; }
+  .meryo-web-booking-summary-shop img { width:2.25rem; height:2.25rem; border-radius:8px; }
+  .meryo-web-booking-summary-shop strong { font-size:.9rem; }
+  .meryo-web-booking-summary-shop span,.meryo-web-booking-summary-shop small { display:none; }
+  .meryo-web-booking-summary dl { gap:.45rem; }
+  .meryo-web-booking-summary dl > div:not(.meryo-web-booking-summary-total) { display:none; }
+  .meryo-web-booking-summary-total { display:flex!important; margin:0; border:0; padding:0; font-size:.92rem!important; }
+  .meryo-web-booking-summary-action {grid-column:2;grid-row:1 / 3; min-height:44px; margin:0; padding:10px 22px;align-self:center;flex-shrink:0;}
+  .meryo-web-booking-summary-toggle{grid-column:1;grid-row:1;min-height:24px;text-align:left;}
+  .meryo-web-booking-summary dl{grid-column:1;grid-row:2;}
+  .meryo-web-booking-summary.is-expanded{display:flex;flex-direction:column;max-height:45dvh;overflow:auto;}
+  .meryo-web-booking-summary.is-expanded .meryo-web-booking-summary-shop{display:flex;}
+  .meryo-web-booking-summary.is-expanded .meryo-web-booking-summary-shop span,
+  .meryo-web-booking-summary.is-expanded .meryo-web-booking-summary-shop small { display:flex; }
+  .meryo-web-booking-summary.is-expanded .meryo-web-booking-summary-shop { padding-bottom:.65rem; border-bottom:1px solid #e7ebf2; }
+  .meryo-web-booking-summary.is-expanded .meryo-web-booking-summary-shop img { width:3rem; height:3rem; }
+  .meryo-web-booking-summary.is-expanded .meryo-web-booking-summary-shop strong { font-size:1rem; }
+  .meryo-web-booking-summary.is-expanded dl > div:not(.meryo-web-booking-summary-total) { display:flex; }
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-footer { display:none; }
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-steps {flex:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 10px;overflow:visible;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li{min-width:0;flex-direction:column;gap:4px;text-align:center;font-size:10px;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-step-number{width:24px;height:24px;font-size:11px;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-dialog-header{flex:none;padding:6px 12px;min-height:48px;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-dialog-header>div{display:none;}
+  .meryo-booking-dialog.meryo-web-booking :is(.web-booking-back,.meryo-booking-close){width:36px;height:36px;min-height:36px;box-shadow:none;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-step-heading h3{font-size:20px;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-choice-group{padding:0;border:0;box-shadow:none;background:transparent;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-member-list{grid-template-columns:1fr;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-member-option{width:100%;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-member-option{display:flex;gap:12px;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-option{position:relative;box-shadow:none;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-service-option{grid-template-columns:minmax(0,1fr) auto auto;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-check{position:static;flex:none;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-scroll{touch-action:pan-y;overscroll-behavior:contain;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-steps{margin:4px 12px 10px;padding:10px 4px 8px;gap:0;border:1px solid #e8ecf4;border-radius:16px;background:#f7f9fc;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li{position:relative;isolation:isolate;gap:6px;font-size:10px;font-weight:500;line-height:1.2;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li:not(:last-child)::after{content:'';position:absolute;height:1px;background:#dbe2ef;top:13px;left:calc(50% + 18px);width:calc(100% - 36px);z-index:-1;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-step-number{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:50%;background:#fff;color:#7b8598;border:1px solid #dfe5ef;font-size:11px;font-weight:600;box-shadow:none;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li.is-current .meryo-booking-step-number{background:#29345d;border-color:#29345d;color:#fff;box-shadow:0 0 0 3px #e5eafa;}
+  .meryo-booking-dialog.meryo-web-booking .meryo-booking-steps li.is-complete .meryo-booking-step-number{background:#e9eefb;border-color:#dce4f7;color:#29345d;}
+  .meryo-booking-dialog.meryo-web-booking .web-booking-back{width:42px;height:42px;border:1px solid #e1e6ef;background:#fff;}
+  .meryo-booking-dialog.meryo-web-booking .web-booking-back span{display:none;}
+  .meryo-booking-dialog.meryo-web-booking .web-booking-back::before{content:'';width:22px;height:22px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12H5m7-7-7 7 7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;}
+}
+.meryo-web-booking-summary-toggle { display:none; }
+@media (max-width:759px) { .meryo-web-booking-summary-toggle { display:block; } }

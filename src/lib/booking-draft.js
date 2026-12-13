@@ -33,6 +33,7 @@ export function readDraft(storage,now=Date.now()){
 }
 export function clearDraft(storage){storage.removeItem(KEY);return null;}
 export async function beginGoogle(client,{enabled,origin,bookingId,openChat=false,orderId,adminView,destination}){
+ if(import.meta.env?.VITE_MERYO_READ_ONLY_PREVIEW==='true')throw Error('Esta vista previa es de solo lectura; el inicio de sesión está deshabilitado.');
  if(!enabled)throw Error('Google está pendiente de configurar en Supabase Auth. Puedes continuar con correo y contraseña.');
  const target=new URL('/?auth_callback=1',origin);if(uuid(bookingId)){target.searchParams.set('cita',bookingId);if(openChat===true)target.searchParams.set('chat','1');}
  if(!target.searchParams.has('cita')&&uuid(orderId))target.searchParams.set('pedido',orderId);

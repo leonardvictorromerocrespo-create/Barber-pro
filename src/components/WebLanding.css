@@ -1,0 +1,218 @@
+.meryo-web-home{--ink:#192239;--muted:#667087;--line:#dfe4ef;--surface:#fff;--lav:#ece9ff;--blue:#dff3ff;min-height:100dvh;background:#f7f9fd;color:var(--ink);font-family:"Quicksand",system-ui,sans-serif;overflow:hidden}.meryo-web-home__header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(24px,6vw,104px);background:rgba(255,255,255,.82);border-bottom:1px solid #e8ebf1;backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}.meryo-web-home__brand{display:inline-flex;align-items:center}.meryo-web-home__logo{width:150px;height:auto}.meryo-web-home__header nav{display:flex;align-items:center;gap:10px}.meryo-web-home__header nav a,.meryo-web-home__header nav button{border:0;background:transparent;color:var(--ink);padding:10px 15px;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}.meryo-web-home__header nav button:last-child{background:var(--ink);color:#fff;border-radius:999px;padding-inline:22px}.meryo-web-home__header nav :where(a,button):focus-visible,.meryo-web-home :where(a,button,input,select):focus-visible{outline:3px solid #86a9e8;outline-offset:3px}
+.meryo-web-home main{max-width:1440px;margin:0 auto}.meryo-web-home__hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,1.15fr);gap:clamp(35px,7vw,120px);align-items:center;min-height:620px;padding:clamp(72px,10vw,148px) clamp(24px,7vw,110px) 110px;isolation:isolate;overflow:hidden}.meryo-web-home__hero:before,.meryo-web-home__hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}.meryo-web-home__hero:before{width:640px;height:640px;left:-220px;top:-300px;background:radial-gradient(circle,#d8f3ff 0,#d8f3ff99 45%,transparent 70%)}.meryo-web-home__hero:after{width:650px;height:650px;right:-210px;bottom:-360px;background:radial-gradient(circle,#e8e0ff 0,#e8e0ff99 47%,transparent 72%)}.meryo-web-home__hero--blue{background:linear-gradient(125deg,#f6fbff 4%,#f9f8ff 54%,#f5f2ff 100%)}.meryo-web-home__hero--lilac{background:linear-gradient(125deg,#faf9ff 4%,#f5f4ff 55%,#f0faff 100%)}.meryo-web-home__hero-copy{max-width:620px}.meryo-web-home__eyebrow{margin:0 0 17px;color:#5d6c92;font-size:11px;font-weight:800;letter-spacing:.19em}.meryo-web-home__hero h1{max-width:700px;margin:0;font-size:clamp(52px,6.5vw,100px);font-weight:640;letter-spacing:-.075em;line-height:.96}.meryo-web-home__lead{max-width:500px;margin:28px 0 0;color:var(--muted);font-size:clamp(18px,1.7vw,24px);line-height:1.45}.meryo-web-home__search{display:grid;grid-template-columns:1.35fr 1fr .8fr auto;align-items:end;gap:0;padding:11px;background:#fff;border:1px solid #d8dfec;border-radius:23px;box-shadow:0 18px 45px #24305118}.meryo-web-home__search label{display:grid;gap:6px;padding:10px 15px;border-right:1px solid #e6e9f1}.meryo-web-home__search label span{color:#7a849a;font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}.meryo-web-home__search input,.meryo-web-home__search select{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:650;min-height:30px}.meryo-web-home__search-submit{align-self:stretch;min-width:126px;border:0;border-radius:15px;background:#29345d;color:#fff;padding:0 20px;font:inherit;font-weight:800;cursor:pointer}.meryo-web-home__search-submit:hover{background:#1e284c}.meryo-web-home__search-submit:disabled{opacity:.5;cursor:not-allowed}.meryo-web-home__status{grid-column:2;margin:13px 0 0;color:#68738a;font-size:13px}.meryo-web-home__status button{border:0;background:transparent;text-decoration:underline;color:inherit;cursor:pointer}
+.meryo-web-home__section{padding:100px clamp(24px,7vw,110px)}.meryo-web-home__section--wide{max-width:none;background:#fff}.meryo-web-home__section-heading{max-width:600px;margin-bottom:42px}.meryo-web-home__section-heading h2,.meryo-web-home__split h2,.meryo-web-home__store h2,.meryo-web-home__pro h2{margin:0;font-size:clamp(34px,4.2vw,61px);font-weight:620;letter-spacing:-.06em;line-height:1}.meryo-web-home__section-heading>span,.meryo-web-home__split p,.meryo-web-home__store p,.meryo-web-home__pro p{display:block;margin-top:17px;color:var(--muted);font-size:17px;line-height:1.5}.meryo-web-home__section-heading--row{max-width:none;display:flex;align-items:end;justify-content:space-between;gap:24px}.meryo-web-home__text-link{border:0;background:transparent;color:#344278;font:inherit;font-weight:800;cursor:pointer}.meryo-web-home__category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:980px}.meryo-web-home__category-grid button{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"mark title arrow" "mark sub arrow";align-items:center;column-gap:20px;text-align:left;border:1px solid var(--line);border-radius:25px;background:#fff;padding:24px;cursor:pointer;box-shadow:0 12px 32px #3040600d;transition:transform .2s,box-shadow .2s}.meryo-web-home__category-grid button:hover,.meryo-web-home__category-grid button.is-active{transform:translateY(-3px);box-shadow:0 18px 38px #3040601a}.category-mark{grid-area:mark;width:60px;height:60px;display:grid;place-items:center;border-radius:20px;font-size:26px;font-weight:800}.category-mark--blue{background:var(--blue);color:#2e6b9b}.category-mark--lilac{background:var(--lav);color:#6657a8}.meryo-web-home__category-grid b{grid-area:title;font-size:21px}.meryo-web-home__category-grid small{grid-area:sub;color:var(--muted);font-size:14px}.meryo-web-home__category-grid em{grid-area:arrow;color:#50639b;font-style:normal;font-weight:800}
+.meryo-web-home__shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.meryo-web-home__shop{min-width:0}.meryo-web-home__shop-media{position:relative;aspect-ratio:1.35;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#dceeff,#ece7ff)}.meryo-web-home__shop-media img{width:100%;height:100%;display:block;object-fit:cover}.meryo-web-home__shop-media>span{display:grid;place-items:center;height:100%;font-size:120px;color:#fff;font-weight:700}.meryo-web-home__shop-media small{position:absolute;left:14px;top:14px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.9);font-size:11px;font-weight:800}.meryo-web-home__shop-body{padding:17px 4px}.meryo-web-home__shop-body h3{margin:0;font-size:21px;letter-spacing:-.02em}.meryo-web-home__shop-body p{margin:7px 0;color:#59657c}.meryo-web-home__shop-body>span{display:block;color:#8992a4;font-size:13px}.meryo-web-home__shop-body button{margin-top:15px;border:0;background:transparent;color:#344278;font:inherit;font-size:13px;font-weight:800;padding:0;cursor:pointer}.meryo-web-home__empty{color:var(--muted)}
+.meryo-web-home__split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(35px,8vw,140px);padding:110px clamp(24px,7vw,110px);background:linear-gradient(135deg,#eef8ff,#faf8ff)}.meryo-web-home__split>div:first-child{max-width:470px}.meryo-web-home__feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #cfd9eb}.meryo-web-home__feature-list a{display:grid;grid-template-columns:42px 1fr;grid-template-areas:"num title" "num sub";padding:24px 8px;border-bottom:1px solid #cfd9eb;color:var(--ink);text-decoration:none}.meryo-web-home__feature-list a:hover{background:#fff8}.meryo-web-home__feature-list span{grid-area:num;color:#8091b5;font-size:13px;font-weight:800}.meryo-web-home__feature-list b{grid-area:title;font-size:18px}.meryo-web-home__feature-list small{grid-area:sub;margin-top:5px;color:var(--muted)}
+.meryo-web-home__store{display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:60px;padding:110px clamp(24px,7vw,110px);background:#202b50;color:#fff}.meryo-web-home__store .meryo-web-home__eyebrow{color:#a9c8f1}.meryo-web-home__store p{color:#c8d1e4;max-width:520px}.meryo-web-home__dark-button,.meryo-web-home__pro button{display:inline-flex;margin-top:27px;padding:14px 22px;border-radius:999px;background:#fff;color:#202b50;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}.meryo-web-home__store-art{justify-self:end;width:min(30vw,360px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#bdeaff,#7b89d3 54%,#394373);box-shadow:0 25px 60px #05081b88}.meryo-web-home__store-art span{font-size:96px;font-weight:700;letter-spacing:-.15em;margin-right:.15em;color:#fff}
+.meryo-web-home__pro{display:flex;align-items:center;justify-content:space-between;gap:35px;padding:96px clamp(24px,7vw,110px);background:#fff}.meryo-web-home__pro>div{max-width:680px}.meryo-web-home__pro button{background:#29345d;color:#fff}.meryo-web-home__locations{background:#f7f9fd}.meryo-web-home__location-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.meryo-web-home__location-grid button{display:flex;justify-content:space-between;align-items:center;border:0;border-bottom:1px solid #d9e0ec;background:transparent;padding:17px 4px;color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}.meryo-web-home__location-grid span{color:#6576a2;font-size:12px;font-weight:800}.meryo-web-home__footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:45px;padding:65px clamp(24px,7vw,110px);background:#172039;color:#dde6f5}.meryo-web-home__footer .meryo-web-home__logo{width:125px;filter:brightness(0) invert(1)}.meryo-web-home__footer p{max-width:280px;color:#aab7cf;line-height:1.5}.meryo-web-home__footer div:not(:first-child){display:grid;align-content:start;gap:12px}.meryo-web-home__footer b{color:#fff;font-size:13px}.meryo-web-home__footer a,.meryo-web-home__footer button{width:max-content;border:0;background:transparent;color:#aab7cf;font:inherit;text-decoration:none;padding:0;cursor:pointer}.meryo-web-home__footer a:hover,.meryo-web-home__footer button:hover{color:#fff}
+@media(max-width:900px){.meryo-web-home__hero{grid-template-columns:1fr;min-height:auto;padding-top:80px}.meryo-web-home__search{max-width:700px}.meryo-web-home__shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.meryo-web-home__split{grid-template-columns:1fr}.meryo-web-home__store{grid-template-columns:1fr}.meryo-web-home__store-art{justify-self:start;width:210px}.meryo-web-home__footer{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.meryo-web-home__header{height:68px;padding:0 17px}.meryo-web-home__logo{width:116px}.meryo-web-home__header nav{gap:0}.meryo-web-home__header nav a{display:none}.meryo-web-home__header nav button{padding:8px}.meryo-web-home__header nav button:last-child{padding-inline:14px}.meryo-web-home__hero{padding:60px 18px 58px}.meryo-web-home__hero h1{font-size:52px}.meryo-web-home__search{grid-template-columns:1fr;padding:10px;border-radius:18px}.meryo-web-home__search label{border-right:0;border-bottom:1px solid #e6e9f1}.meryo-web-home__search-submit{min-height:50px;margin-top:5px}.meryo-web-home__status{grid-column:auto}.meryo-web-home__section,.meryo-web-home__split,.meryo-web-home__store,.meryo-web-home__pro{padding:70px 18px}.meryo-web-home__category-grid,.meryo-web-home__shop-grid,.meryo-web-home__location-grid{grid-template-columns:1fr}.meryo-web-home__section-heading--row{align-items:start}.meryo-web-home__feature-list{grid-template-columns:1fr}.meryo-web-home__pro{display:block}.meryo-web-home__footer{grid-template-columns:1fr;padding:50px 18px}}
+@media(prefers-reduced-motion:no-preference){.meryo-web-home__hero-copy,.meryo-web-home__search{animation:meryo-web-rise .7s ease-out both}.meryo-web-home__search{animation-delay:.1s}.meryo-web-home__shop-media img{transition:transform .45s ease}.meryo-web-home__shop:hover .meryo-web-home__shop-media img{transform:scale(1.035)}@keyframes meryo-web-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){.meryo-web-home *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.meryo-web-home__demo-note{display:inline-flex;margin:-25px 0 38px;padding:8px 13px;border-radius:999px;background:#eef3ff;color:#50639b;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.meryo-web-home__rail-block{margin-bottom:78px}.meryo-web-home__rail-block:last-of-type{margin-bottom:0}.meryo-web-home__rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,calc((100% - 72px)/4));gap:24px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding:2px 2px 18px;scrollbar-width:thin}.meryo-web-home__rail .meryo-web-home__shop{scroll-snap-align:start}.meryo-web-home__demo-badge{position:absolute;right:14px;bottom:14px;padding:6px 9px;border-radius:999px;background:#192239dd;color:#fff;font-size:10px;font-weight:800}.meryo-web-home__professionals{background:#fff}.meryo-web-home__professional-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,calc((100% - 72px)/4));gap:24px;overflow-x:auto;padding:2px 2px 18px;scroll-snap-type:x proximity}.meryo-web-home__professional{display:flex;align-items:center;gap:15px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:20px;background:#fafbff;scroll-snap-align:start}.meryo-web-home__professional img{width:62px;height:62px;flex:none;object-fit:cover;border-radius:50%;background:var(--lav)}.meryo-web-home__professional div{display:grid;gap:4px;min-width:0}.meryo-web-home__professional b{font-size:16px}.meryo-web-home__professional span,.meryo-web-home__professional small{color:var(--muted);font-size:12px;line-height:1.25}
+.meryo-web-home__shop-media>.meryo-web-home__demo-badge{display:block;height:auto;place-items:initial;font-size:10px;color:#fff}
+@media(max-width:900px){.meryo-web-home__rail,.meryo-web-home__professional-rail{grid-auto-columns:minmax(260px,58vw)}}
+@media(max-width:620px){.meryo-web-home__rail,.meryo-web-home__professional-rail{grid-auto-columns:minmax(250px,82vw)}.meryo-web-home__demo-note{margin-top:-10px}}
+.meryo-web-home__category-grid svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.meryo-web-home__shop-media{border-radius:24px 24px 18px 18px}.meryo-web-home__shop-like{position:absolute;right:14px;top:14px;padding:7px 10px;border-radius:999px;background:#192239b8;color:#fff;font-size:12px;font-weight:800}.meryo-web-home__shop-go{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:58px;height:58px;border:1px solid #fff;border-radius:50%;background:#192239d9;color:#fff;font:inherit;font-weight:800;cursor:pointer}.meryo-web-home__shop-body{padding:10px 4px 0}.meryo-web-home__shop-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.meryo-web-home__shop-title h3{font-size:20px}.meryo-web-home__shop-rating{flex:none;color:#c38b19;font-size:14px;font-weight:850}.meryo-web-home__shop-body p{margin:5px 0 2px;font-size:14px}.meryo-web-home__shop-body>span{font-size:13px}.meryo-web-home__shop-actions{display:flex;gap:9px;margin-top:13px}.meryo-web-home__shop-actions button{margin:0;padding:9px 12px;border-radius:999px;border:1px solid #d7deed;background:#fff;color:#344278;font-size:12px}.meryo-web-home__shop-actions button+button{border-color:#29345d;background:#29345d;color:#fff}
+.meryo-web-home__shop-rating{color:#f2b400}
+.meryo-web-home__shop-go{width:44px;height:44px;right:12px;bottom:12px;border-color:#dce5fa;background:#29345de8;box-shadow:0 8px 18px #17234340;font-size:12px;letter-spacing:-.02em}
+@media(max-width:620px){.meryo-web-home__header{gap:8px}.meryo-web-home__header nav{gap:2px}.meryo-web-home__header nav button{font-size:12px;line-height:1.1;padding:6px 8px;white-space:nowrap}.meryo-web-home__header nav button:last-child{padding-inline:10px}.meryo-web-home__shop-go{width:42px;height:42px;right:10px;bottom:10px}}
+.meryo-web-home__shop-media>.meryo-web-home__shop-like{display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;min-width:28px;padding:0;background:transparent;color:#fff;font-size:20px;line-height:1;font-weight:500;text-shadow:0 1px 5px #000b}
+.meryo-web-home__shop-go{width:38px;height:38px;border:0;background:#29345df2;box-shadow:0 6px 14px #1723434a;font-size:11px}
+
+/* Desktop hierarchy: section labels stay secondary to the establishment cards. */
+.meryo-web-home__section-heading h2,
+.meryo-web-home__split h2,
+.meryo-web-home__store h2,
+.meryo-web-home__pro h2 {
+  font-size: clamp(1.85rem, 2.8vw, 2.65rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 600;
+}
+.meryo-web-home__section-heading { margin-bottom: 30px; }
+.meryo-web-home__shop-rating { color: #f2b400; }
+.meryo-web-home__section--wide { background: transparent; }
+.meryo-web-home__section-heading h2,
+.meryo-web-home__split h2,
+.meryo-web-home__store h2,
+.meryo-web-home__pro h2 {
+  font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+  color: #111827;
+  font-weight: 550;
+  letter-spacing: -.035em;
+}
+.meryo-web-home__section-heading { margin-bottom: 26px; }
+.meryo-web-home__shop-body { padding: 9px 3px 0; }
+.meryo-web-home__shop-body h3 { font-size: 18px; font-weight: 600; color: #111827; }
+.meryo-web-home__shop-body p { margin: 5px 0 2px; font-size: 13px; line-height: 1.35; }
+.meryo-web-home__shop-body > span { font-size: 12px; line-height: 1.35; }
+.meryo-web-home__shop-rating { color: #111827; font-size: 14px; font-weight: 600; }
+.meryo-web-home__shop-rating > span { color: #f2b400; }
+.meryo-web-home__shop-rating > b { color: #111827; font-weight: 600; }
+.meryo-web-home__shop-go { z-index: 2; }
+.meryo-web-home__shop-go {
+  z-index: 2;
+  background: rgb(75 85 99 / 68%);
+  border: 1px solid rgb(255 255 255 / 72%);
+  color: #fff;
+  font-size: 0;
+}
+.meryo-web-home__shop-go::after {
+  content: 'Ir';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: auto;
+  font-size: 11px;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Portada: cabecera y hero comparten un único fondo, sin franjas ni cortes. */
+.meryo-web-home { background: #f7f9fd; }
+.meryo-web-home__frame {
+  min-height: 100dvh;
+  background: linear-gradient(135deg, #f2fbff 0%, #faf9ff 46%, #f0edff 100%);
+}
+.meryo-web-home__intro > .meryo-web-home__header {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  outline: 0;
+  backdrop-filter: none;
+}
+.meryo-web-home__intro > .meryo-web-home__header::before,
+.meryo-web-home__intro > .meryo-web-home__header::after { display: none; }
+.meryo-web-home main {
+  max-width: none;
+}
+.meryo-web-home__hero,
+.meryo-web-home__hero--blue,
+.meryo-web-home__hero--lilac {
+  background: transparent;
+}
+.meryo-web-home__shop-go {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  text-align: center;
+  border: 0;
+  position: absolute;
+  overflow: hidden;
+}
+@media(max-width:620px){.meryo-web-home__shop-go{width:36px;height:36px;right:10px;bottom:10px}}
+.meryo-web-home__professional>span{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:50%;background:var(--lav);font-size:20px;font-weight:600}
+.meryo-web-home__rail,.meryo-web-home__professional-rail{scrollbar-width:none}
+.meryo-web-home__rail::-webkit-scrollbar,.meryo-web-home__professional-rail::-webkit-scrollbar{display:none}
+.meryo-web-home__shop-like{gap:3px}
+.meryo-web-home__shop-heart{font-size:20px;line-height:1}
+.meryo-web-home__shop-like-count{font-size:12px;line-height:1;font-weight:700}
+
+/* Sistema único de acciones web: píldora MERYO */
+.meryo-web-home :is(.meryo-web-home__search-submit,.meryo-web-home__dark-button,.meryo-web-home__pro button,.meryo-web-home__shop-actions button),
+.meryo-web-home__header nav button{border-radius:9999px;min-height:52px;padding-inline:1.35rem;font-weight:600;line-height:1;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
+.meryo-web-home :is(.meryo-web-home__search-submit,.meryo-web-home__dark-button,.meryo-web-home__pro button){background:#111;color:#fff;border:1px solid #111;box-shadow:none}
+.meryo-web-home :is(.meryo-web-home__search-submit,.meryo-web-home__dark-button,.meryo-web-home__pro button):hover:not(:disabled){transform:translateY(-1px);background:#29345d;border-color:#29345d}
+.meryo-web-home :is(.meryo-web-home__dark-button,.meryo-web-home__pro button):disabled{opacity:.5;cursor:not-allowed}
+.meryo-web-home .meryo-web-home__shop-actions button{min-height:48px;padding-inline:1.15rem;border:1px solid #d7deed;background:#fff;color:#29345d;box-shadow:none}
+.meryo-web-home .meryo-web-home__shop-actions button+button{background:#111;color:#fff;border-color:#111}
+.meryo-web-home .meryo-web-home__shop-actions button:hover{transform:translateY(-1px)}
+
+/* Ajuste editorial final: jerarquía contenida y portada continua. */
+.meryo-web-home__hero h1{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:clamp(38px,4.2vw,62px);font-weight:560;letter-spacing:-.045em;line-height:1.02}
+.meryo-web-home__frame{background:linear-gradient(135deg,#eefaff 0%,#fafaff 48%,#f0edff 100%)}
+.meryo-web-home__hero:before,.meryo-web-home__hero:after{display:none}
+.meryo-web-home__section-heading h2,.meryo-web-home__split h2,.meryo-web-home__store h2,.meryo-web-home__pro h2{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:1.25rem;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.meryo-web-home__hero h1,.meryo-web-home__section-heading h2,.meryo-web-home__split h2,.meryo-web-home__store h2,.meryo-web-home__pro h2{color:#111111}
+.meryo-web-home__search{color-scheme:light}
+.meryo-web-home__search select,.meryo-web-home__search input{color:#111111;background:#fff;color-scheme:light;border-radius:12px}
+.meryo-web-home__search option{background:#fff;color:#111111}
+.meryo-web-home__search option:checked{background:#dff3ff;color:#111111}
+[data-meryo-mode="dark"] .meryo-web-home__search{color-scheme:dark}
+[data-meryo-mode="dark"] .meryo-web-home__search select,[data-meryo-mode="dark"] .meryo-web-home__search input{color:#fff;background:#202535;color-scheme:dark}
+[data-meryo-mode="dark"] .meryo-web-home__search option{background:#202535;color:#fff}
+[data-meryo-mode="dark"] .meryo-web-home__search option:checked{background:#34466f;color:#fff}
+
+/* Controles móviles: conservar una superficie clara y ligera incluso con el
+   esquema oscuro del navegador; el popup nativo hereda este color-scheme. */
+.meryo-web-home__search{color-scheme:light}
+.meryo-web-home__search select,.meryo-web-home__search input[type="date"]{appearance:auto;color:#111;background:#fff;color-scheme:light}
+.meryo-web-home__search option{background:#fff;color:#111}
+.meryo-web-home__search option:checked{background:#dff3ff;color:#111}
+
+/* Categorías: controles compactos, no paneles gigantes. */
+.meryo-web-home__category-grid{max-width:620px;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.meryo-web-home__category-grid button{display:flex;aspect-ratio:auto;min-height:0;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;padding:8px;text-align:center;border:0;border-radius:0;background:transparent;box-shadow:none}
+.meryo-web-home__category-grid button b{font-size:16px;color:#111827}
+.meryo-web-home__category-grid .category-mark{width:52px;height:52px;border-radius:15px;flex:none}
+.meryo-web-home__category-grid button:hover,.meryo-web-home__category-grid button.is-active{transform:none;box-shadow:none;background:transparent}
+.meryo-web-home__category-grid .category-mark--blue,.meryo-web-home__category-grid .category-mark--lilac{background:transparent;border:1.5px solid currentColor;border-radius:50%}
+
+/* El listado de funciones usa un mismo tratamiento para enlaces y botones. */
+.meryo-web-home__feature-list button{display:grid;grid-template-columns:42px 1fr;grid-template-areas:"num title" "num sub";padding:24px 8px;border:0;border-bottom:1px solid #cfd9eb;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.meryo-web-home__feature-list button:hover{background:#fff8}
+.meryo-web-home__feature-list button span{grid-area:num;color:#8091b5;font-size:13px;font-weight:800}
+.meryo-web-home__feature-list button b{grid-area:title;font-size:18px}
+.meryo-web-home__feature-list button small{grid-area:sub;margin-top:5px;color:var(--muted)}
+@media(max-width:620px){.meryo-web-home__category-grid{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.meryo-web-home__category-grid button{min-height:0;padding:6px;border-radius:0;gap:8px;justify-content:flex-start}.meryo-web-home__category-grid .category-mark{width:48px;height:48px;border-radius:14px}.meryo-web-home__category-grid svg{width:28px;height:28px}.meryo-web-home__category-grid button b{font-size:14px}.meryo-web-home__feature-list button,.meryo-web-home__feature-list a{padding:20px 6px}}
+
+/* Selectores y calendario propios: evitan los diálogos nativos oscuros del móvil. */
+.meryo-web-home__field{display:grid;gap:6px;padding:10px 15px;border-right:1px solid #e6e9f1;position:relative;min-width:0}
+.meryo-web-home__field>span{color:#7a849a;font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.meryo-web-home__custom-select{position:relative}
+.meryo-web-home__custom-select>button{width:100%;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;background:#fff;color:#111;font:inherit;font-size:15px;font-weight:650;text-align:left;cursor:pointer}
+.meryo-web-home__select-menu,.meryo-web-home__date-menu{position:absolute;left:-10px;right:-10px;top:calc(100% + 10px);z-index:30;border:1px solid #d8dfec;border-radius:14px;background:#fff;color:#111;box-shadow:0 14px 30px #24305122;padding:6px}
+.meryo-web-home__select-menu{max-height:260px;overflow:auto}
+.meryo-web-home__select-menu button{display:block;width:100%;border:0;border-radius:10px;background:transparent;color:#111;padding:10px;text-align:left;font:inherit;font-size:14px;cursor:pointer}
+.meryo-web-home__select-menu button:hover,.meryo-web-home__select-menu button.is-selected{background:#dff3ff}
+.meryo-web-home__date-menu{left:auto;right:0;width:280px;padding:14px}
+.meryo-web-home__date-menu strong{display:block;margin-bottom:10px;font-size:14px}
+.meryo-web-home__date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.meryo-web-home__date-grid button{border:0;border-radius:9px;background:transparent;color:#111;padding:8px 0;cursor:pointer}
+.meryo-web-home__date-grid button:hover,.meryo-web-home__date-grid button.is-selected{background:#dff3ff}
+@media(max-width:620px){.meryo-web-home__search{gap:0}.meryo-web-home__field{border-right:0;border-bottom:1px solid #e6e9f1;padding:10px 12px}.meryo-web-home__custom-select>button{min-height:34px}.meryo-web-home__select-menu{left:0;right:0;max-height:220px}.meryo-web-home__date-menu{left:0;right:0;width:auto}}
+[data-meryo-mode="dark"] .meryo-web-home__custom-select>button{background:#202535;color:#fff}
+[data-meryo-mode="dark"] .meryo-web-home__select-menu,[data-meryo-mode="dark"] .meryo-web-home__date-menu{background:#202535;color:#fff;border-color:#465071}
+[data-meryo-mode="dark"] .meryo-web-home__select-menu button,[data-meryo-mode="dark"] .meryo-web-home__date-grid button{color:#fff}
+
+/* El icono de categoría es un símbolo, no otra tarjeta. */
+.meryo-web-home__category-grid .category-mark--blue,.meryo-web-home__category-grid .category-mark--lilac{border-radius:14px}
+@media(max-width:759px){
+ .meryo-web-home .meryo-web-home__search-submit{display:flex;align-items:center;justify-content:center;gap:8px;background:#111;color:#fff;border-color:#111;min-height:52px;border-radius:9999px;box-shadow:none;}
+ .meryo-web-home .meryo-web-home__search-submit:disabled{opacity:1;background:#111;color:#fff;cursor:not-allowed;}
+ .meryo-web-home__search-submit span{display:inline-flex;align-items:center;line-height:1;}
+}
+/* El fondo blanco del buscador continúa desde Encuentra tu espacio. */
+.meryo-web-home{--landing-base:#fff;--ambient-sky:#d9f3fc;--ambient-lavender:#e9e2fc;--ambient-blue:#e2ebfc;--ambient-white:#fff;background:var(--landing-base);}
+.meryo-web-home .meryo-web-home__frame{background:var(--landing-base);}
+.meryo-web-home__intro{position:relative;isolation:isolate;background:var(--landing-base);}
+.meryo-web-home__ambient{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+.meryo-web-home__ambient::before{content:'';position:absolute;left:50%;top:50%;width:max(145vw,1500px);aspect-ratio:1;background:radial-gradient(ellipse at 25% 30%,var(--ambient-sky),transparent 60%),radial-gradient(ellipse at 75% 35%,var(--ambient-lavender),transparent 60%),radial-gradient(ellipse at 65% 80%,var(--ambient-blue),transparent 55%),var(--ambient-white);transform:translate(-50%,-50%) rotate(0turn);animation:meryo-ambient-orbit 50s linear infinite;}
+.meryo-web-home__ambient::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 65%,var(--landing-base) 100%);}
+.meryo-web-home__intro-content{position:relative;}
+.meryo-web-home__frame>main :is(.meryo-web-home__section,.meryo-web-home__split,.meryo-web-home__store,.meryo-web-home__pro),.meryo-web-home__frame>.meryo-web-home__footer{background:var(--landing-base);}
+.meryo-web-home__hero-copy,.meryo-web-home__search{animation:none;}
+@keyframes meryo-ambient-orbit{to{transform:translate(-50%,-50%) rotate(1turn);}}
+@media(prefers-reduced-motion:reduce){.meryo-web-home__ambient::before{animation:none;}}
+.meryo-web-home__frame>main .meryo-web-home__store,.meryo-web-home__frame>.meryo-web-home__footer{color:var(--ink);}
+.meryo-web-home__frame>main .meryo-web-home__store p,.meryo-web-home__frame>.meryo-web-home__footer :is(p,a,button){color:var(--muted);}
+.meryo-web-home__frame>.meryo-web-home__footer b{color:var(--ink);}
+.meryo-web-home__frame>.meryo-web-home__footer .meryo-web-home__logo{filter:none;}
+
+/* Destacados y Más me gusta: 90 % del tamaño móvil previo, sin huecos. */
+@media(min-width:621px) and (max-width:759px){
+ #descubrimiento>.meryo-web-home__rail-block:not(:last-of-type)>.meryo-web-home__rail{grid-auto-columns:minmax(234px,52.2vw);}
+}
+@media(max-width:620px){
+ #descubrimiento>.meryo-web-home__rail-block:not(:last-of-type)>.meryo-web-home__rail{grid-auto-columns:minmax(225px,73.8vw);}
+}
+.meryo-web-home__store{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:64px;}
+.meryo-web-home__store-illustrations{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:100%;max-width:280px;justify-self:center;}
+.meryo-web-home__store-illustrations img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:transparent;filter:none;box-shadow:none;}
+@media(max-width:900px){.meryo-web-home__store{grid-template-columns:1fr;gap:24px;}.meryo-web-home__store-illustrations{justify-self:start;max-width:240px;}}
+@media(max-width:620px){.meryo-web-home__store{padding-block:40px;gap:20px;}.meryo-web-home__store-illustrations{gap:10px;}}
+.meryo-web-home__district-toggle{margin-top:20px;padding:11px 22px;min-height:44px;border:1px solid var(--line);border-radius:9999px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;}
+.meryo-web-home__district-toggle:hover{background:#f3f7fc;}
