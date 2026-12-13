@@ -1,3 +1,4 @@
+import WebLanding from './components/WebLanding';
 import NotificationAccess from './components/NotificationAccess';
 export {default as ProfileModal} from './components/ProfileModal';
 export {BookingModal} from './components/BookingModal';
@@ -25,7 +26,7 @@ import {isPublicShopIndexable,isPublicShopPath,publicShopCanonical,publicShopIdF
 const api = createMeryoApi(supabase);
 import { selectShops, coordinates } from "./lib/catalog";
 import { catalogLocationErrorMessage, requestCatalogLocation } from './lib/catalog-location';
-import { listaDias,sumarDias } from "./lib/dates";
+import { fechaLima,listaDias,sumarDias } from "./lib/dates";
 const PushCenter = lazy(() => import('./components/PushCenter'));
 const ShopRegistration = lazy(() => import('./components/ShopRegistration'));
 const Reservations = lazy(() => import('./components/Reservations'));
@@ -47,6 +48,7 @@ const CatalogStatus = lazy(() => import('./components/CatalogStatus'));
 const TurnFinder = lazy(() => import('./components/TurnFinder'));
 const ProfileModalView = lazy(() => import('./components/ProfileModal'));
 const BookingModalView = lazy(() => import('./components/BookingModal').then(module => ({default: module.BookingModal})));
+const WebStore=lazy(()=>import('./components/store/WebStore'));
 const StoreModal=lazy(()=>import('./components/store/StoreModal'));
 const MyPickupOrders=lazy(()=>import('./components/store/MyPickupOrders'));
 const MeryoIntelligence=lazy(()=>import('./components/MeryoIntelligence'));
@@ -55,7 +57,7 @@ const catalogFallback=<main className="min-h-screen bg-[#fffefa] text-[#302b27]"
 
 
 const pointerClass = "cursor-pointer";
-const ALLOWED_VIEWS=['landing','client','jobs','inspiration','promotions','beauty-promotions','client-auth','client-register','client-login','barber','barber-login','admin','account','account-security','shop-manage','shop-register','my-bookings','my-orders','team-invite','notifications'];
+const ALLOWED_VIEWS=['landing','client','store','jobs','inspiration','promotions','beauty-promotions','client-auth','client-register','client-login','barber','barber-login','admin','account','account-security','shop-manage','shop-register','my-bookings','my-orders','team-invite','notifications'];
 const themeStorageKey=category=>`meryo.theme.${category}.mode.v1`;
 const themeAppearanceStorageKey=(category,mode='current')=>`meryo.theme.${category}.appearance.${mode}.v1`;
 function readThemeMode(category,fallback){
@@ -211,6 +213,7 @@ function MeryoScreens({identity,view,setView}) {
   const [profileAssetsLoading,setProfileAssetsLoading]=useState(false);
   const [profileAssetsError,setProfileAssetsError]=useState('');
   const [profileAssetsRetry,setProfileAssetsRetry]=useState(0);
+  const [webSearch,setWebSearch]=useState(null);
   const [profileUnavailable,setProfileUnavailable]=useState(false);
   const profileRouteId=publicShopIdFromPath(locationPath);
   const profileMediaOpen=showProfileModal||showBookingModal;
@@ -294,11 +297,14 @@ function MeryoScreens({identity,view,setView}) {
     let active=true;
     if(!showBookingModal || !selectedShop || !selectedService || !selectedBarber){setActiveSlots([]);setAgendaLoading(false);return;}
     setAgendaLoading(true);setAgendaError('');setActiveSlots([]);
-    const refreshSlots=()=>(selectedPromotion
+    const demoSlots=import.meta.env.DEV&&selectedShop.demo
+      ? ['10:00','11:30','14:00','15:30','17:00'].map((time,index)=>({id:`demo-slot-${index}`,time,label:time,occupied:false}))
+      : null;
+    const refreshSlots=()=> (demoSlots?Promise.resolve(demoSlots):(selectedPromotion
       ?api.cutPromotionSlots(selectedShop.id,selectedService.id,selectedDate,selectedBarber,selectedPromotion.campaignId)
       :selectedBeautyPromotion
         ?api.beautyPromotionSlots(selectedShop.id,selectedService.id,selectedDate,selectedBarber,selectedBeautyPromotion.id)
-      :api.slots(selectedShop.id,selectedService.id,selectedDate,selectedBarber)).then(rows => {if(active){setActiveSlots(rows);const pending=bookingSelectionRef.current?.time;if((finderExpectedPrice!==null||Boolean(selectedInspiration?.id))&&pending&&!rows.some(s=>!s.occupied&&s.time===pending))setReservationValidationMessage('Ese turno dejó de estar disponible. Elige nuevamente un horario actual.');setSelectedTime(current=>rows.some(s=>!s.occupied&&s.time===current)?current:"");}})
+      :api.slots(selectedShop.id,selectedService.id,selectedDate,selectedBarber))).then(rows => {if(active){setActiveSlots(rows);const pending=bookingSelectionRef.current?.time;if((finderExpectedPrice!==null||Boolean(selectedInspiration?.id))&&pending&&!rows.some(s=>!s.occupied&&s.time===pending))setReservationValidationMessage('Ese turno dejó de estar disponible. Elige nuevamente un horario actual.');setSelectedTime(current=>rows.some(s=>!s.occupied&&s.time===current)?current:"");}})
       .catch(error=>{if(active){setAgendaError(error.message);setActiveSlots([]);setSelectedTime('');}}).finally(()=>{if(active)setAgendaLoading(false);});
     const reader=visiblePolling(refreshSlots);
     return()=>{active=false;reader.stop();};
@@ -444,7 +450,13 @@ useEffect(() => { cargarBarberiasActivas(); }, [cargarBarberiasActivas,catalogLo
   const openBookingModal = (shop, turn, options={}) => {
     reservationAttempt.current+=1;
     bookingReturnView.current='client';setSelectedInspiration(null);setInspirationIssue('');
-    const service=options.service??turn?.service??(shop.services??[]).find(item=>item.bookable);
+    const requestedService=options.service??turn?.service;
+    // Siempre usamos la instancia del servicio que pertenece al establecimiento abierto.
+    // Así el precio de la selección y el resumen salen de la misma fuente, incluso
+    // cuando la tarjeta o el perfil vienen de una carga anterior del catálogo.
+    const service=(shop.services??[]).find(item=>requestedService&&String(item.id)===String(requestedService.id)&&item.bookable)
+      ?? (shop.services??[]).find(item=>requestedService&&item.bookable&&item.name===requestedService.name)
+      ?? (shop.services??[]).find(item=>item.bookable);
     if(!service){setAccessMessage('Este negocio aún no tiene servicios con precio y duración definidos para reservar. Consulta con el negocio si el servicio requiere evaluación.');return;}
     bookingOrigin.current=turn?'turnos_hoy':options.origin??null;
     setSelectedPromotion(null);setPromotionError('');
@@ -729,7 +741,7 @@ const finalPrice = selectedPromotion ? Number((basePrice * 0.5).toFixed(2)) : ap
   const selectBookingBarber=memberId=>{if(selectedInspiration?.id&&String(memberId)!==String(selectedInspiration.member_id))setInspirationIssue('El profesional elegido ya no coincide con la referencia. Continúa sin la referencia para revisar y reservar con el profesional actual.');setSelectedBarber(memberId);};
   const selectBookingTime=time=>{setSelectedTime(time);if(time)setReservationValidationMessage('');};
   const confirmSalonRegularPrice=()=>{if(!salonPriceDecision||!activeSlots.some(slot=>slot.time===selectedTime))return;setSalonPriceDecision(null);setSalonPromotionError('');};
- const renderBookingModal=()=> showBookingModal?<Suspense fallback={null}><BookingModalView startStep={bookingStartStep} catalogCategory={catalogCategory} themeMode={themeMode} themeAppearance={themeAppearance} selectedShop={selectedShop} selectedService={selectedService} selectedBarber={selectedBarber} setSelectedBarber={setSelectedBarber} onBarberSelect={selectBookingBarber} setSelectedService={setSelectedService} onServiceSelect={selectBookingService} selectedDate={selectedDate} setSelectedDate={setSelectedDate} selectedTime={selectedTime} setSelectedTime={selectBookingTime} customerInfo={customerInfo} setCustomerInfo={setCustomerInfo} customRequest={customRequest} setCustomRequest={setCustomRequest} activeSlots={activeSlots} finalPrice={finalPrice} requestSaved={requestSaved} submitReservation={submitReservation} closeBookingModal={closeBookingModal} savingReservation={savingReservation} reservationsEnabled={reservationsEnabled} agendaLoading={agendaLoading} agendaError={agendaError} accessMessage={accessMessage} onLogin={requireBookingLogin} identityLoading={identity.loading} identityError={identity.error} onRetrySession={()=>void identity.refresh()} promotion={selectedPromotion} promotionError={promotionError} onRegularPrice={continueAtRegularPrice} onBackToOffers={backToOffers} salonPromotion={applicableBeautyPromotion} salonPromotionError={salonPromotionError} salonPriceDecision={salonPriceDecision} onSalonRegularPrice={confirmSalonRegularPrice} onCancelSalonPriceDecision={closeBookingModal} reservationValidationMessage={reservationValidationMessage} inspiration={selectedInspiration} inspirationIssue={inspirationIssue} onClearInspiration={continueWithoutInspiration}/></Suspense>:null;
+ const renderBookingModal=()=> showBookingModal?<Suspense fallback={null}><BookingModalView startStep={bookingStartStep} catalogCategory={catalogCategory} themeMode={themeMode} themeAppearance={themeAppearance} webMode selectedShop={selectedShop} selectedService={selectedService} selectedBarber={selectedBarber} setSelectedBarber={setSelectedBarber} onBarberSelect={selectBookingBarber} setSelectedService={setSelectedService} onServiceSelect={selectBookingService} selectedDate={selectedDate} setSelectedDate={setSelectedDate} selectedTime={selectedTime} setSelectedTime={selectBookingTime} customerInfo={customerInfo} setCustomerInfo={setCustomerInfo} customRequest={customRequest} setCustomRequest={setCustomRequest} activeSlots={activeSlots} finalPrice={finalPrice} requestSaved={requestSaved} submitReservation={submitReservation} closeBookingModal={closeBookingModal} savingReservation={savingReservation} reservationsEnabled={reservationsEnabled} agendaLoading={agendaLoading} agendaError={agendaError} accessMessage={accessMessage} onLogin={requireBookingLogin} identityLoading={identity.loading} identityError={identity.error} onRetrySession={()=>void identity.refresh()} promotion={selectedPromotion} promotionError={promotionError} onRegularPrice={continueAtRegularPrice} onBackToOffers={backToOffers} salonPromotion={applicableBeautyPromotion} salonPromotionError={salonPromotionError} salonPriceDecision={salonPriceDecision} onSalonRegularPrice={confirmSalonRegularPrice} onCancelSalonPriceDecision={closeBookingModal} reservationValidationMessage={reservationValidationMessage} inspiration={selectedInspiration} inspirationIssue={inspirationIssue} onClearInspiration={continueWithoutInspiration}/></Suspense>:null;
   const openProfessional=()=>{if(adminAccess)setView('admin');else if(identity.profile?.rol==='barbero')setView('shop-manage');else if(identity.profile?.rol==='cliente')setView('shop-register');else setView('barber-login');};
    if(view==='inspiration')return <Suspense fallback={lazyFallback}><><InspirationGallery api={api} category={catalogCategory} themeMode={themeMode} themeAppearance={themeAppearance} onToggleTheme={toggleThemeMode} onBack={returnToDiscoverFunctions} onViewProfile={openInspirationProfile} onBook={openInspirationBooking} onNavigate={navigateMobile} BottomNav={MobileBottomNav} initialPublication={selectedInspiration} signedIn={Boolean(identity.profile)} loadingIdentity={identity.loading}/>{renderBookingModal()}</></Suspense>;
    if(view==='promotions')return <Suspense fallback={lazyFallback}><><CutPromotions themeMode={themeModes.barberia} themeAppearance={themePalettes.barberia} onToggleTheme={()=>toggleThemeMode('barberia')} offers={cutOffers} loading={cutOffersLoading} error={cutOffersError} notice={cutOffersNotice} onRetry={loadCutOffers} onBack={returnToDiscoverFunctions} onOpenOffer={openCutOffer} onNavigate={navigateMobile} bannerImage="/cut-promotions-banner.png" BottomNav={MobileBottomNav}/>{renderBookingModal()}</></Suspense>;
@@ -745,8 +757,29 @@ const finalPrice = selectedPromotion ? Number((basePrice * 0.5).toFixed(2)) : ap
    if(view === 'my-bookings') return <div data-meryo-theme={catalogCategory==='belleza'?'beauty':'barberia'} data-meryo-mode={themeMode} data-meryo-appearance={themeAppearance} className="min-h-screen bg-neutral-950 p-4 pb-24 text-white sm:p-6 sm:pb-24 md:pb-6"><div className="mx-auto max-w-5xl space-y-5"><header className="meryo-bookings-page-header"><MeryoLogo variant={themeMode==='light'?'light':'dark'} className="h-7 w-auto shrink-0"/><button onClick={()=>{const url=new URL(window.location.href);url.searchParams.delete('cita');url.searchParams.delete('chat');window.history.replaceState(null,'',url.pathname+url.search+url.hash);setView('client');}} className="hidden rounded-xl border border-white/20 px-4 py-2 sm:inline-flex">Volver al catálogo</button></header>{requestSaved&&identity.profile?.rol==='cliente'&&<section aria-labelledby="meryo-request-saved-title" className="rounded-xl bg-white/5 p-4"><h2 id="meryo-request-saved-title" className="font-bold">Solicitud enviada</h2><p role="status" className="mt-1 text-sm">El negocio tiene hasta 15 minutos para responder. Puedes consultar el estado aquí, en Mis citas.</p></section>}<Suspense fallback={<p role="status">Cargando citas…</p>}><Reservations key={`${identity.profile?.id}-${identity.profile?.rol}`} api={api} profile={identity.profile} identityLoading={identity.loading} identityError={identity.error} onRetrySession={()=>void identity.refresh()} onLogin={()=>openLogin('my-bookings')} onSearch={()=>{const url=new URL(window.location.href);url.searchParams.delete('cita');url.searchParams.delete('chat');window.history.replaceState(null,'',url.pathname+url.search+url.hash);setQuery('');setDistrict('');setShowBookingModal(false);setView('client');}}/></Suspense></div><MobileBottomNav active="my-bookings" onNavigate={navigateMobile}/></div>;
   if (view === 'jobs') return <Suspense fallback={lazyFallback}><PublicJobBoard api={api} onBack={()=>setView('landing')}/></Suspense>;
 
-  if (view === "landing") {
-    return <LandingPage setView={setView} onExplore={openCatalogCategory} profile={identity.profile} identityLoading={identity.loading} onSignIn={()=>openLogin('client')} onAccount={()=>setView('account')} onProfessionalAccess={openProfessional} onJobs={()=>setView('jobs')}/>;
+  if(view==='store')return <Suspense fallback={lazyFallback}><WebStore api={api} profile={identity.profile} district={district} onDistrict={setDistrict} themeMode="light" onClose={()=>setView('client')} onLogin={()=>openLogin('store')} onToggleTheme={()=>toggleThemeMode(catalogCategory)}/></Suspense>;
+  if(view==='landing'||view==='client'){
+    return <>
+      <WebLanding category={catalogCategory} onCategory={cambiarCategoriaCatalogo} onOpenCategory={openCatalogCategory} shops={catalogMatchesCategory?catalogRows:[]} loading={catalogLoading||!catalogMatchesCategory} error={catalogError} onRetry={cargarBarberiasActivas} onSearch={search=>setWebSearch({...search,id:Date.now()})} onViewShop={openProfileModal} onAccount={()=>setView('account')} onProfessional={openProfessional} onAssistant={()=>setShowMeryoIntelligence(true)} onPromotions={()=>{if(catalogCategory==='belleza')openBeautyPromotions();else setView('promotions')}} onStore={selectedDistrict=>{setDistrict(selectedDistrict||district);setView('store');}} onInspiration={()=>{setSelectedInspiration(null);setInspirationIssue('');setView('inspiration');}} onTurns={search=>setWebSearch({...search,service:'',date:fechaLima(new Date()),id:Date.now()})}/>
+      {showMeryoIntelligence&&<Suspense fallback={null}><MeryoIntelligence open enabled={false} category={catalogCategory} authClient={supabase} themeMode={themeMode} themeAppearance={themeAppearance} district={district} onClose={()=>setShowMeryoIntelligence(false)} onOpenShop={(recommendationCategory,shopId)=>{if(recommendationCategory!==catalogCategory)return;const shop=catalogRows.find(row=>String(row.id)===String(shopId)&&row.businessTypes?.includes(recommendationCategory));if(!shop)return;setShowMeryoIntelligence(false);openProfileModal(shop);}}/></Suspense>}
+      {showProfileModal&&<Suspense fallback={lazyFallback}><ProfileModalView
+        selectedShop={selectedShop}
+        catalogCategory={catalogCategory}
+        themeMode="light"
+        themeAppearance={themeAppearance}
+        webMode
+        contentLoading={profileAssetsLoading||(!selectedShop?.assetsLoaded&&!profileAssetsError)}
+        contentError={profileAssetsError}
+        onRetryContent={()=>setProfileAssetsRetry(current=>current+1)}
+        onRefreshServices={()=>{if(selectedShop)void profileRefresh.current.refresh(selectedShop,catalogCategory);}}
+        onClose={closeProfileModal}
+        onStore={openStoreModal}
+        onReserve={service=>{setShowProfileModal(false);openBookingModal(selectedShop,null,{service});}}
+        onInspiration={()=>{setShowProfileModal(false);setView('inspiration');}}
+      /></Suspense>}
+      {renderBookingModal()}
+      {webSearch&&<TurnFinder key={webSearch.id} category={catalogCategory} shops={catalogMatchesCategory?catalogRows:[]} slots={api.slots} initialSearch={webSearch} themeMode="light" themeAppearance={themeAppearance} onBackToFunctions={()=>setWebSearch(null)} onReserve={turn=>{setWebSearch(null);setView('client');openBookingModal(turn.shop,turn,{startStep:3});}}/>}
+    </>;
   }
 
   if (view === "barber" || view === "barber-login") {

@@ -32,7 +32,7 @@ export function mapShop(item) {
       durationMinutes:minutes,requiresEvaluation,category:s.categoria||'general',
       beautyPromotion,bookable:!requiresEvaluation&&price!==null&&price>0&&Number.isInteger(minutes)&&minutes>0};
   });
-  return {...item,id:item.id,name:item.nombre,district:item.distrito,about:item.descripcion||'',
+  return {...item,id:item.id,name:item.nombre,district:item.distrito,address:item.direccion||'',about:item.descripcion||'',
     businessTypes:Array.isArray(item.tipos_negocio)&&item.tipos_negocio.length?item.tipos_negocio:['barberia'],
     lat:item.lat??null,lng:item.lng??null,distance:'Ubicación por consultar',rating:verifiedReviews?score:null,reviews:verifiedReviews?count:0,
     basePrice:item.precio_desde==null?null:Number(item.precio_desde),originalBasePrice:item.precio_desde==null?null:Number(item.precio_desde),
@@ -55,13 +55,23 @@ export function createMeryoApi(client) {
       if(error)throw new Error(error.message);
     },
     catalog:async(category='barberia',{signal,shopId}={})=>{
-      const request=client.rpc('meryo_catalogo_categoria',{p_categoria:category});
-      if(signal)request.abortSignal(signal);
+      let request=client.rpc('meryo_catalogo_categoria',{p_categoria:category});
+      if(signal&&typeof request.abortSignal==='function')request.abortSignal(signal);
       const rows=await readResult(request);
       const visibleRows=shopId===undefined?rows:rows.filter(row=>String(row.id)===String(shopId));
       return Promise.all(visibleRows.map(async row=>{
         const shop=mapShop(row);
-        try{const coverAsset=(row.assets??[]).find(asset=>asset.kind==='portada'&&asset.object_path?.startsWith(`${shop.id}/`));shop.assets=coverAsset?(await signContent(client,[coverAsset])):[];const cover=shop.assets.find(asset=>asset.url);shop.coverImage=cover?.url||shop.image;shop.profileImage=null;if(cover)shop.image=cover.url;}
+        try{
+          const rowAssets=(row.assets??[]).filter(asset=>asset.object_path?.startsWith(`${shop.id}/`));
+          const coverAsset=rowAssets.find(asset=>asset.kind==='portada');
+          const profileAsset=rowAssets.find(asset=>asset.title==='[meryo-profile-photo]');
+          const publicAssets=rowAssets.filter(asset=>asset!==profileAsset);
+          shop.assets=publicAssets.length?(await signContent(client,publicAssets)):[];
+          const cover=shop.assets.find(asset=>asset.object_path===coverAsset?.object_path&&asset.url);
+          shop.coverImage=cover?.url||shop.image;
+          shop.profileImage=profileAsset?(await signContent(client,[profileAsset]))[0]?.url||null:null;
+          if(cover)shop.image=cover.url;
+        }
         catch(error){shop.assets=[];shop.contentError=error.message;}
         return shop;
       }));
@@ -194,6 +204,13 @@ export function createMeryoApi(client) {
       return signContent(client,rows.filter(row=>row.foto_path).map(row=>({...row,object_path:row.foto_path}))).then(signed=>{
         const urls=new Map(signed.map(row=>[row.id,row.url]));return rows.map(row=>({...row,foto_url:urls.get(row.id)||null}));
       });
+    },
+    storeProducts:async({district,category=null,search='',sort='recent',limit=24,offset=0,shops=null})=>{
+      const page=await readResult(client.rpc('meryo_store_products',{p_district:district,p_category:category,p_search:search,p_sort:sort,p_limit:limit,p_offset:offset,p_shops:shops}));
+      if(!page||!Array.isArray(page.items)||page.total===null||!Number.isSafeInteger(Number(page.total))||Number(page.total)<0)throw new Error('El catálogo de MERYO Store devolvió datos inválidos.');
+      const signed=await signContent(client,page.items.filter(item=>item.foto_path).map(item=>({...item,object_path:item.foto_path})));
+      const urls=new Map(signed.map(item=>[String(item.id),item.url]));
+      return {...page,items:page.items.map(item=>({...item,foto_url:urls.get(String(item.id))||null}))};
     },
     ownerProducts:async()=>{const p=await requireRole(['barbero']);const rows=await readResult(client.from('meryo_products').select('id,barberia_id,nombre,descripcion,precio,stock_disponible,foto_path,publicado,archivado_en,created_at,updated_at').eq('barberia_id',p.barberia_id).order('created_at',{ascending:false}));const signed=await signContent(client,rows.filter(row=>row.foto_path).map(row=>({...row,object_path:row.foto_path})));const urls=new Map(signed.map(row=>[row.id,row.url]));return rows.map(row=>({...row,foto_url:urls.get(row.id)||null}));},
     uploadProductPhoto:async(shop,file)=>{const p=await requireRole(['barbero']);if(String(p.barberia_id)!==String(shop))throw new Error('Solo puedes subir fotos para tu barbería');return uploadProductPhoto(client,shop,file);},

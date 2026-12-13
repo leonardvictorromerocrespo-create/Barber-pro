@@ -31,7 +31,7 @@ function SparkleMark() {
   return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.7 14 9.9l7.3 2.1-7.3 2.1-2 7.2-2-7.2-7.3-2.1 7.3-2.1 2-7.2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><path d="m19.2 2 .8 2.7 2.7.8-2.7.8-.8 2.7-.8-2.7-2.7-.8 2.7-.8.8-2.7Z" fill="currentColor"/></svg>;
 }
 
-export default function MeryoIntelligence({ open, category = 'barberia', themeMode = 'light', themeAppearance, district = '', onClose, onOpenShop }) {
+export default function MeryoIntelligence({ open, enabled=false, category = 'barberia', themeMode = 'light', themeAppearance, district = '', onClose, onOpenShop }) {
   const activeCategory = category === 'belleza' ? 'belleza' : 'barberia';
   const isBeauty = activeCategory === 'belleza';
   const categoryLabel = isBeauty ? 'Peluquerías y salones' : 'Barberías';
@@ -48,6 +48,7 @@ export default function MeryoIntelligence({ open, category = 'barberia', themeMo
 
   useEffect(() => {
     if (!open) return undefined;
+    if(!enabled){setAvailability('disabled');requestAnimationFrame(()=>closeRef.current?.focus());return undefined;}
     let active = true;
     const controller = new AbortController();
     requestRef.current?.abort();
@@ -77,7 +78,7 @@ export default function MeryoIntelligence({ open, category = 'barberia', themeMo
       requestRef.current = null;
       inFlight.current = false;
     };
-  }, [open, activeCategory]);
+  }, [open, enabled, activeCategory]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
@@ -95,7 +96,7 @@ export default function MeryoIntelligence({ open, category = 'barberia', themeMo
   const submit = async (event, suggestedText) => {
     event?.preventDefault();
     const text = String(suggestedText ?? draft).trim();
-    if (!text || text.length > 600 || availability !== 'ready' || inFlight.current) {
+    if (!enabled || !text || text.length > 600 || availability !== 'ready' || inFlight.current) {
       if (text.length > 600) setError('message_too_long');
       return;
     }
@@ -133,11 +134,11 @@ export default function MeryoIntelligence({ open, category = 'barberia', themeMo
     }
   };
 
-  const status = availability === 'checking' ? 'Comprobando configuración…'
+  const status = !enabled?'El asistente todavía no está activado':availability === 'checking' ? 'Comprobando configuración…'
     : availability === 'configuration_pending' ? 'Configuración pendiente'
       : availability === 'catalog_unavailable' ? 'Catálogo temporalmente no disponible'
       : availability === 'ready' ? `Asesora lista para ${categoryLabel}` : 'No disponible en este entorno';
-  const canSend = availability === 'ready' && !sending;
+  const canSend = enabled && availability === 'ready' && !sending;
 
   return <div className="meryo-intelligence-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose?.(); }}>
     <section className="meryo-intelligence-panel" role="dialog" aria-modal="true" aria-labelledby="meryo-intelligence-title" data-meryo-theme={isBeauty ? 'beauty' : 'barberia'} data-meryo-mode={themeMode} data-meryo-appearance={themeAppearance}>

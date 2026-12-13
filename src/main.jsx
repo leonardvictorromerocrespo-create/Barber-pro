@@ -6,6 +6,7 @@ import "./theme-modes.css";
 import App from "./App.jsx";
 import "./barber-mobile-light.css";
 import "./professionals-mobile-light.css";
+import "./web-typography.css";
 
 document.getElementById('public-shop-prerender')?.remove();
 

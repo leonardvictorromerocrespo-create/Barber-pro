@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { fechaLima, listaDias, sumarDias } from '../lib/dates';
 import ProfessionalAvatar from './ProfessionalAvatar';
+const isNativeApp=false;
 
 const dateFormatter = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const dayFormatter = new Intl.DateTimeFormat('es-PE', { weekday: 'short', timeZone: 'UTC' });
@@ -9,14 +10,16 @@ const formatDate = value => value ? dateFormatter.format(dateValue(value)) : 'Si
 const formatDay = value => value ? dayFormatter.format(dateValue(value)).replace('.', '') : '';
 
 const steps = [
-  { id: 1, label: 'Servicio y equipo' },
-  { id: 2, label: 'Fecha y hora' },
-  { id: 3, label: 'Revisar' },
+  { id: 1, label: 'Servicio' },
+  { id: 2, label: 'Profesional' },
+  { id: 3, label: 'Fecha y hora' },
+  { id: 4, label: 'Revisar' },
 ];
 
 export function BookingModal({
   catalogCategory = 'barberia',
   themeMode = 'dark',
+  webMode = false,
   themeAppearance,
   startStep = 1,
   selectedShop,
@@ -63,6 +66,7 @@ export function BookingModal({
   onClearInspiration,
 }) {
   const [step, setStep] = useState(() => Math.min(3, Math.max(1, Number(startStep) || 1)));
+  const [summaryExpanded, setSummaryExpanded] = useState(false);
   const closeRef = useRef(null);
   const dialogRef = useRef(null);
   const closeHandler = useRef(closeBookingModal);
@@ -94,6 +98,7 @@ export function BookingModal({
     !salonPriceDecision && !inspirationIssue && (!reservationsEnabled || (customerInfo?.name?.trim() && customerInfo?.phone?.trim())));
   const price = Number(finalPrice);
   const duration = selectedService?.duration || (selectedService?.durationMinutes ? selectedService.durationMinutes + ' min' : 'Duración por confirmar');
+  const visualStep = step === 1 ? (selectedService ? 2 : 1) : step === 2 ? 3 : 4;
 
   useEffect(() => {
     if (!selectedShop) return undefined;
@@ -153,6 +158,7 @@ export function BookingModal({
     event?.stopPropagation();
     setStep(current => Math.max(1, current - 1));
   };
+  const nativeRedesign=isNativeApp;
   const backdropClass = 'meryo-booking-backdrop fixed inset-0 z-50 flex items-center justify-center';
   const wrapperClass = catalogCategory === 'barberia' ? 'meryo-soft-booking' : 'meryo-beauty-booking';
 
@@ -167,28 +173,30 @@ export function BookingModal({
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={isBeauty ? 'meryo-booking-title' : undefined}
-      aria-label={isBeauty ? undefined : 'Reserva de cita'}
+      aria-labelledby={nativeRedesign||isBeauty ? 'meryo-booking-title' : undefined}
+      aria-label={nativeRedesign||isBeauty ? undefined : 'Reserva de cita'}
       tabIndex={-1}
       data-meryo-theme={catalogCategory === 'belleza' ? 'beauty' : 'barberia'}
       data-meryo-mode={themeMode}
       data-meryo-appearance={themeAppearance}
-      className={'meryo-booking-dialog ' + wrapperClass}
+      className={'meryo-booking-dialog ' + wrapperClass + (webMode ? ' meryo-web-booking' : '')}
     >
       <header className="meryo-booking-dialog-header">
-        {(isBeauty || accessMessage) && <div className="min-w-0">
-          {isBeauty && <>
+        <button type="button" className="meryo-booking-back web-booking-back" aria-label={step === 1 ? 'Volver al perfil' : 'Volver al paso anterior'} onClick={step === 1 ? closeBookingModal : back}><span aria-hidden="true">←</span></button>
+        {nativeRedesign&&<><button type="button" className="meryo-booking-back" aria-label={step===1?'Volver al perfil o explorador':'Volver al paso anterior'} onClick={step===1?closeBookingModal:back}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div className="meryo-booking-native-title"><h2 id="meryo-booking-title">Reservar cita</h2><p>{selectedShop.name}{selectedShop.district?` · ${selectedShop.district}`:''}</p></div></>}
+        {(!nativeRedesign&&isBeauty || accessMessage) && <div className="min-w-0">
+          {!nativeRedesign&&isBeauty && <>
             <p className="meryo-booking-eyebrow">Reserva tu cita · salón</p>
             <h2 id="meryo-booking-title" className="meryo-booking-title">{selectedShop.name}</h2>
             <p className="meryo-booking-subtitle">No se cobra al enviar la solicitud.</p>
           </>}
           {accessMessage && <p role="status" className="meryo-booking-message">{accessMessage}</p>}
         </div>}
-        <button ref={closeRef} type="button" onClick={closeBookingModal} className="meryo-booking-close ml-auto min-h-11 shrink-0 rounded-md px-3 py-2 text-sm font-semibold">Cerrar</button>
+        <button ref={closeRef} type="button" onClick={closeBookingModal} aria-label={nativeRedesign?'Cerrar reserva':undefined} className="meryo-booking-close ml-auto min-h-11 shrink-0 rounded-md px-3 py-2 text-sm font-semibold">{nativeRedesign?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>:'Cerrar'}</button>
       </header>
 
       <ol className="meryo-booking-steps" aria-label="Pasos de la reserva">
-        {steps.map(item => <li key={item.id} aria-current={step === item.id ? 'step' : undefined} className={step === item.id ? 'is-current' : item.id < step ? 'is-complete' : ''}>
+        {steps.map(item => <li key={item.id} aria-current={visualStep === item.id ? 'step' : undefined} className={visualStep === item.id ? 'is-current' : item.id < visualStep ? 'is-complete' : ''}>
           <span className="meryo-booking-step-number">{item.id}</span><span>{item.label}</span>
         </li>)}
       </ol>
@@ -206,9 +214,9 @@ export function BookingModal({
                 const selectedOfferPrice = (promotion || salonPromotion) && isSelected;
                 return <button key={service.id} type="button" aria-pressed={isSelected} onClick={() => chooseService(service)}
                   className={'meryo-booking-option meryo-booking-service-option' + (isSelected ? ' is-selected' : '')}>
-                  <span className="min-w-0"><strong>{service.name}</strong><small>{service.duration || (service.durationMinutes ? service.durationMinutes + ' min' : 'Duración por confirmar')}</small></span>
+                  <span className="min-w-0"><strong>{service.name}</strong><small>{service.duration || (service.durationMinutes ? service.durationMinutes + ' min' : 'Duración por confirmar')}</small>{webMode && <small className="meryo-web-booking-service-description">{service.description || 'Servicio personalizado para tu próximo look'}</small>}</span>
                   <span className="meryo-booking-price">{selectedOfferPrice && <small className="meryo-booking-was">{formatMoney(service.price)}</small>}{formatMoney(selectedOfferPrice ? finalPrice : service.price)}</span>
-                  {isSelected && <span aria-hidden="true" className="meryo-booking-check">✓</span>}
+                  {isSelected ? <span aria-hidden="true" className="meryo-booking-check">✓</span> : webMode ? <span aria-hidden="true" className="meryo-web-booking-plus">+</span> : nativeRedesign && <span aria-hidden="true" className="meryo-booking-check" />}
                 </button>;
               })}</div> : <p className="meryo-booking-empty">Este negocio no tiene servicios con precio y duración definidos para reservar.</p>}
             </div>
@@ -216,11 +224,11 @@ export function BookingModal({
               <h4>Elige tu {professional}</h4>
               {eligible.length ? <div className="meryo-booking-member-list">{eligible.map(member => {
                 const isSelected = String(selectedBarber) === String(member.id);
-                return <button key={member.id} type="button" aria-pressed={isSelected} onClick={() => chooseMember(member)}
+                return <button key={member.id} type="button" aria-pressed={isSelected} aria-label={isNativeApp?member.nombre:undefined} onClick={() => chooseMember(member)}
                   className={'meryo-booking-option meryo-booking-member-option' + (isSelected ? ' is-selected' : '')}>
-                  <ProfessionalAvatar shop={selectedShop} member={member} className="meryo-booking-member-avatar"/>
-                  <span className="min-w-0"><strong>{member.nombre}</strong><small>Disponible para este servicio</small></span>
-                  {isSelected && <span aria-hidden="true" className="meryo-booking-check">✓</span>}
+                  <ProfessionalAvatar shop={selectedShop} member={member} className="meryo-booking-member-avatar" validatePhoto={nativeRedesign}/>
+                  <span className="min-w-0"><strong>{member.nombre}</strong><small>{nativeRedesign&&isSelected?'Seleccionado':isNativeApp?'Ofrece este servicio':'Disponible para este servicio'}</small></span>
+                  {(isSelected||isNativeApp) && <span aria-hidden="true" className="meryo-booking-check">{isSelected?'✓':''}</span>}
                 </button>;
               })}</div> : <p className="meryo-booking-empty">{selectedService ? 'No hay profesionales habilitados para este servicio.' : 'Elige un servicio para ver quiénes lo ofrecen.'}</p>}
             </div>
@@ -307,9 +315,25 @@ export function BookingModal({
         </section>}
       </div>
 
+      <aside className={'meryo-web-booking-summary' + (summaryExpanded ? ' is-expanded' : '')} aria-label="Resumen de reserva">
+        <button type="button" className="meryo-web-booking-summary-toggle" onClick={() => setSummaryExpanded(current => !current)} aria-expanded={summaryExpanded}>{summaryExpanded ? 'Ocultar detalles' : 'Ver resumen'}</button>
+        <div className="meryo-web-booking-summary-shop">
+          {(selectedShop.image || selectedShop.coverImage) && <img src={selectedShop.image || selectedShop.coverImage} alt="" />}
+          <div><strong>{selectedShop.name}</strong><span><b className="meryo-web-booking-stars" aria-label={`${selectedShop.rating ?? '—'} de 5`}>★★★★★</b> <em>{selectedShop.rating ?? '—'}</em></span><small>{selectedShop.address || selectedShop.district || 'Ubicación por confirmar'}</small></div>
+        </div>
+        <dl>
+          <div><dt>Servicio</dt><dd>{selectedService?.name || 'Sin elegir'}</dd></div>
+          <div><dt>Profesional</dt><dd>{selectedMember?.nombre || 'Sin elegir'}</dd></div>
+          <div><dt>Fecha</dt><dd>{formatDate(selectedDate)}</dd></div>
+          <div><dt>Hora</dt><dd>{activeSlots.find(slot => !slot.occupied && slot.time === selectedTime)?.label || 'Sin elegir'}</dd></div>
+          <div className="meryo-web-booking-summary-total"><dt>Total</dt><dd>{selectedService ? formatMoney(price) : '—'}</dd></div>
+        </dl>
+        <button type="button" className="meryo-booking-primary meryo-web-booking-summary-action" disabled={step === 1 ? !stepOneValid : step === 2 ? !stepTwoValid : !stepThreeValid} onClick={step < 3 ? next : submitReservation}>{step < 3 ? 'Continuar' : requestSaved ? 'Solicitud enviada' : savingReservation ? 'Enviando…' : 'Solicitar cita'}</button>
+      </aside>
+
       <footer className="meryo-booking-footer">
-        <div className="meryo-booking-footer-summary">
-          <span>{selectedService?.name || 'Elige un servicio'}</span>
+        <div className={'meryo-booking-footer-summary'+(isNativeApp&&(step===1||nativeRedesign)?' meryo-booking-member-summary':'')}>
+          <span>{selectedService?.name || 'Elige un servicio'}{isNativeApp&&(step===1||nativeRedesign)&&selectedMember?` · ${selectedMember.nombre}`:''}</span>
           <strong>{selectedService ? formatMoney(price) : '—'}</strong>
         </div>
         <div className="meryo-booking-footer-actions">

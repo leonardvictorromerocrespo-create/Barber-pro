@@ -42,12 +42,12 @@ function TurnCard({ turn, onReserve }) {
   </li>;
 }
 
-export default function TurnFinder({ shops, slots, onReserve, onBeforeOpen, onBackToFunctions, themeMode = 'dark', themeAppearance, category = 'barberia', disabled = false, triggerClassName = '' }) {
+export default function TurnFinder({ shops, slots, onReserve, onBeforeOpen, onBackToFunctions, themeMode = 'dark', themeAppearance, category = 'barberia', disabled = false, triggerClassName = '', initialSearch = null, functionShortcut = false, preferredDistrict='' }) {
   const activeCategory = category === 'belleza' ? 'belleza' : 'barberia';
-  const [district, setDistrict] = useState('');
-  const [service, setService] = useState('');
-  const [day, setDay] = useState('today');
-  const [customDate, setCustomDate] = useState('');
+  const [district, setDistrict] = useState(initialSearch?.district||turnKey(preferredDistrict));
+  const [service, setService] = useState(initialSearch?turnKey(initialSearch.service):'');
+  const [day, setDay] = useState(initialSearch?'custom':'today');
+  const [customDate, setCustomDate] = useState(initialSearch?.date||'');
   const [after, setAfter] = useState('');
   const [advanced, setAdvanced] = useState(false);
   const [order, setOrder] = useState('soonest');
@@ -59,7 +59,8 @@ export default function TurnFinder({ shops, slots, onReserve, onBeforeOpen, onBa
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [staleSearch, setStaleSearch] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(Boolean(initialSearch));
+  const initialSearchStarted=useRef(false);
   const generation = useRef(0);
   const running = useRef(false);
   const triggerRef = useRef(null);
@@ -162,6 +163,7 @@ export default function TurnFinder({ shops, slots, onReserve, onBeforeOpen, onBa
     onReserve(turn);
   };
 
+  useEffect(()=>{let active=true;if(initialSearch&&!disabled&&!initialSearchStarted.current)queueMicrotask(()=>{if(active&&!initialSearchStarted.current){initialSearchStarted.current=true;void search({preventDefault(){}});}});return()=>{active=false;};},[disabled,initialSearch]);
   return <section
     data-meryo-theme={activeCategory === 'belleza' ? 'beauty' : 'barberia'}
     data-meryo-mode={themeMode}
@@ -169,12 +171,12 @@ export default function TurnFinder({ shops, slots, onReserve, onBeforeOpen, onBa
     className="meryo-turn-finder min-w-0 w-full"
   >
     <button ref={triggerRef} type="button" aria-haspopup="dialog" aria-expanded={open}
+      data-function={functionShortcut?'today':undefined}
       aria-controls="meryo-turn-finder-dialog"
       disabled={disabled}
       onClick={() => { onBeforeOpen?.(); setOpen(true); }}
-      className={`meryo-turn-finder__trigger ${triggerClassName} inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-3 py-2 font-medium shadow-sm`}>
-      <BarberShortcutIcon kind="today"/>
-      <span>Turnos para hoy</span>
+      className={functionShortcut?'meryo-function-button':`meryo-turn-finder__trigger ${triggerClassName} inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-3 py-2 font-medium shadow-sm`}>
+      <BarberShortcutIcon kind="today"/><span>Turnos para hoy</span>
     </button>
 
     {open&&createPortal(<div data-meryo-theme={activeCategory === 'belleza' ? 'beauty' : 'barberia'} data-meryo-mode={themeMode} data-meryo-appearance={themeAppearance}>

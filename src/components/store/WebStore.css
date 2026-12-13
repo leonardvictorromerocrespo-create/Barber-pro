@@ -1,0 +1,7 @@
+.meryo-web-store{position:fixed;inset:0;z-index:50;overflow-y:auto;background:#f8f9fc;color:#111;font-family:'Plus Jakarta Sans',sans-serif}
+.meryo-web-store__district{position:relative;z-index:60;max-width:960px;margin:auto;padding:12px 20px;background:#fff;color:#111}
+.meryo-web-store__district .meryo-district-trigger{background:#fff;color:#111;border:1px solid #dde2ec;box-shadow:none}
+.meryo-web-store__district [role=listbox]{background:#fff;color:#111}
+.meryo-web-store__district [role=option]{color:#111}
+.meryo-web-store .meryo-market{position:relative;inset:auto;z-index:auto;width:100%;max-width:960px;margin:auto;min-height:calc(100dvh - 68px);overflow:visible;border:0;font-family:inherit}
+.meryo-web-store .meryo-market-nav{left:0;right:0;width:auto;transform:none}

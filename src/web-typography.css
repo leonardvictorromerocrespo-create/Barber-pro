@@ -1,0 +1,14 @@
+@font-face{
+ font-family:'Plus Jakarta Sans';
+ src:url('/fonts/PlusJakartaSans-Variable.ttf') format('truetype');
+ font-style:normal;
+ font-weight:200 800;
+ font-display:swap;
+}
+/* Solo superficies web; los selectores nativos conservan su tipografía. */
+:root:not(.meryo-native) :is(.meryo-web-home,.meryo-web-profile,.meryo-mobile-profile,.meryo-booking-dialog.meryo-web-booking){font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:400;}
+:root:not(.meryo-native) :is(.meryo-web-home,.meryo-web-profile,.meryo-mobile-profile,.meryo-web-booking) :is(h1,h2,h3,h4){font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;}
+.meryo-web-home .meryo-web-home__shop-title h3{font-weight:600;letter-spacing:-.02em;}
+.meryo-web-home .meryo-web-home__shop-body p,.meryo-web-home .meryo-web-home__shop-body>span{font-weight:400;letter-spacing:0;}
+.meryo-web-home .meryo-web-home__hero h1{font-weight:600;}
+.meryo-web-home :is(button,a),.meryo-mobile-profile button{font-family:inherit;}
